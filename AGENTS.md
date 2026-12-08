@@ -132,3 +132,19 @@ The new user request supersedes the single-page section structure and Hero-to-Wo
 ## Compact navigation — latest refinement
 
 The user's reference supersedes the wide navbar: use a compact bottom-centered Menu/current-page pill with an expandable route panel, theme/sound controls and subtle mixed glass surface. Preserve keyboard/Escape/outside dismissal, no-JavaScript routes, mobile safe-area clearance and readable opaque fallbacks. Whole-page content fades on pathname changes, with reduced motion disabling it; do not transform the page wrapper and break sticky Work scrolling. Home's existing introduction uses lighter Geist typography. This follow-up remains on the unmerged terminal-page-structure branch by the user's new refinement request.
+
+## Editorial About and planets — latest direction
+
+Supersedes terminal back styling, current-page dock shortcut, About paragraph loop and manual About/Work pause controls. Home note uses Doto. Dock shortcut always navigates Home; use plain Back to Work for case studies. About uses static personal copy, right-hand actual portrait, redesigned signature and a local pointer-responsive origami bird with arrival/perch/departure timing. Work uses four stylized planets with generated local textures, alternating left/right and larger depth spacing; remove entry rings and selected-work numbering, retain satellite/debris/star events. Project selection zooms camera toward its planet before route navigation/fade. Preserve reduced-motion, no-JS/WebGL fallback and offscreen/background suspension. New branch starts at verified merged main 2f8427f; no merge/pull performed.
+
+## Compact type and blue Home bird — latest refinement
+
+Supersedes the About origami bird and repeated visible route-title strips. Home has a small blue SVG bird with visit/perch/departure motion and optional synthesized hover/departure chirps governed by the existing sound preference; reduced motion stays still. About keeps a larger right-hand actual portrait, signature beside the contact link and concise factual copy with framework documentation links. Footer is one compact copyright/social-logo row. Keep smaller type, normalized spacing, the 16×20 cursor, centered Work entry and no numbered Work buttons. Current main remains 2f8427f; this authorized follow-up stays on the existing planetary branch.
+
+## Supplied flock and top gap — latest direction
+
+Home bird is now adapted from the user's Compute Birds example: three-triangle geometry, phased flaps and boid/pointer behavior in a bounded Three.js/WebGL simulation, with 16/24 agents for portability. Do not claim the original WebGPU/8192-agent compute backend is used. Keep static/reduced-motion/WebGL failure fallbacks and visibility/resource cleanup. Remove leftover section/route top spacer. User requested Expertise concepts, not an unsolicited rebuild; await their chosen direction.
+
+## Multilingual name and concept review — latest direction
+
+Larger Home flock surrounds the name. Keep English for seven seconds, then reuse typing/hold/fade rhythm across seven scripts; preserve English accessible identity and intact shaping for non-Latin text. Transliterations are editable owner-review drafts; fonts are local subset Noto with licenses. About crown must stay unscaled and unclipped. `/concepts` and standalone concept-board.html are review previews: eight Expertise directions and thirty proposed Playground experiments, clearly marked as schematic concepts rather than finished features. Do not replace actual Expertise/Playground until the user chooses a direction.

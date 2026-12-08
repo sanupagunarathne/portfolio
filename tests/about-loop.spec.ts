@@ -1,44 +1,8 @@
-import { expect, test } from "@playwright/test";
-import { aboutParagraphs } from "../src/data/about";
+import {test,expect} from '@playwright/test';
+test('About has concise linked copy, a larger right portrait and no bird',async({page,isMobile})=>{await page.goto('/about');await expect(page.locator('.about-editorial-copy')).toContainText('Express APIs');await expect(page.getByRole('link',{name:'Express APIs'})).toHaveAttribute('href','https://expressjs.com/');await expect(page.getByRole('img',{name:/redesigned personal signature/})).toBeVisible();await expect(page.locator('.about-bird,.home-bird')).toHaveCount(0);if(!isMobile){const copy=(await page.locator('.about-editorial-copy').boundingBox())!;const photo=(await page.locator('.portrait-composition').boundingBox())!;expect(photo.x).toBeGreaterThan(copy.x);expect(photo.height).toBeGreaterThanOrEqual(600);}});
+test('Home bird is small and remains still for reduced motion',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await expect(page.locator('.home-bird')).toBeVisible();await expect(page.locator('.home-bird')).toHaveCSS('animation-name','none');await expect(page.locator('.home-intro p')).toHaveCSS('font-family',/Doto/);expect(parseFloat(await page.locator('.home-intro p').evaluate(e=>getComputedStyle(e).fontSize))).toBeLessThan(20);});
+test('repeated route headers, numbered travel buttons and footer arrows are gone',async({page})=>{await page.goto('/work');await expect(page.locator('.route-heading,.route-file')).toHaveCount(0);const entry=(await page.getByRole('button',{name:'Enter my workspace'}).boundingBox())!;expect(Math.abs(entry.x+entry.width/2-(await page.evaluate(()=>innerWidth))/2)).toBeLessThan(2);await expect(page.getByRole('button',{name:/Travel to/})).toHaveCount(0);await expect(page.locator('.compact-footer')).toHaveCount(1);await expect(page.locator('.compact-footer .social-links a')).toHaveCount(3);await expect(page.locator('.compact-footer .social-links')).not.toContainText('↗');});
 
-test("About types, holds for five seconds, fades and advances", async ({ page }) => {
-  await page.clock.install();
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/about");
-  const loop = page.getByRole("region", { name: "About Sanupa paragraphs" });
-  await loop.scrollIntoViewIfNeeded();
-  await expect(loop).toHaveAttribute("data-running", "true");
-  expect(aboutParagraphs).toHaveLength(12);
-  await page.clock.pauseAt(new Date(Date.now() + 1000));
-  await loop.getByRole("button", { name: "Next About paragraph" }).click();
-  await loop.getByRole("button", { name: "Previous About paragraph" }).click();
-  await page.clock.runFor(1520);
-  await expect(loop).toHaveAttribute("data-phase", "holding");
-  await page.clock.runFor(4900);
-  await expect(loop).toHaveAttribute("data-phase", "holding");
-  await page.clock.runFor(100);
-  await expect(loop).toHaveAttribute("data-phase", "out");
-  await expect(loop.locator(".about-paragraph")).toHaveCSS("animation-name", "about-fade-out");
-  await page.clock.runFor(450);
-  await expect(loop.locator(".about-loop-controls span")).toHaveText("2 / 12");
-  await loop.getByRole("button", { name: "Pause About loop" }).click();
-  await expect(loop).toHaveAttribute("data-running", "false");
-  // Jump the long idle period, then run callbacks normally. Nearby independent
-  // WebGL/animation loops need not render 30 seconds of simulated frames here.
-  await page.clock.fastForward(25_000);
-  await page.clock.runFor(5_000);
-  await expect(loop.locator(".about-loop-controls span")).toHaveText("2 / 12");
-});
+test('bird chirps only after interface sound is enabled',async({page})=>{await page.addInitScript(()=>{const original=AudioContext.prototype.createOscillator;Object.assign(window,{birdOscillators:0});AudioContext.prototype.createOscillator=function(){const state=window as unknown as {birdOscillators:number};state.birdOscillators++;return original.call(this);};});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await page.locator('.home-bird').hover();expect(await page.evaluate(()=>(window as unknown as {birdOscillators:number}).birdOscillators)).toBe(0);await page.getByRole('button',{name:'Open menu'}).click();await page.getByRole('button',{name:'Enable interface sounds'}).click();await page.getByRole('button',{name:'Close menu'}).click();const count=await page.evaluate(()=>(window as unknown as {birdOscillators:number}).birdOscillators);await page.locator('.home-bird').hover();expect(await page.evaluate(()=>(window as unknown as {birdOscillators:number}).birdOscillators)).toBeGreaterThanOrEqual(count+2);});
 
-test("reduced motion stays still and manual navigation wraps", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/about");
-  const loop = page.getByRole("region", { name: "About Sanupa paragraphs" });
-  await loop.scrollIntoViewIfNeeded();
-  await expect(loop).toHaveAttribute("data-running", "false");
-  await loop.getByRole("button", { name: "Previous About paragraph" }).click();
-  await expect(loop.locator(".about-loop-controls span")).toHaveText("12 / 12");
-  await loop.getByRole("button", { name: "Next About paragraph" }).click();
-  await expect(loop.locator(".about-loop-controls span")).toHaveText("1 / 12");
-  await expect(loop.locator(".type-character").first()).toHaveCSS("animation-name", "none");
-});
+test('supplied bird geometry flocks, reacts and releases rendering for reduced motion',async({page})=>{await page.goto('/');const canvas=page.locator('.home-flock canvas');await expect(canvas).toBeVisible();await expect.poll(async()=>Number(await canvas.getAttribute('data-draw-calls'))).toBeGreaterThan(0);const start=await canvas.getAttribute('data-flock-time');await page.locator('.home-flock').hover();await expect.poll(()=>canvas.getAttribute('data-flock-time')).not.toBe(start);await page.emulateMedia({reducedMotion:'reduce'});await expect(canvas).toHaveCount(0);await expect(page.locator('.home-bird > svg')).toBeVisible();});
