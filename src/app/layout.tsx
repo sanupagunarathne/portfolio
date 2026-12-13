@@ -4,8 +4,15 @@ import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/doto";
 import "./globals.css";
 import "./motion.css";
+import "./polish.css";
+import "./refinement.css";
+import "./cinematic.css";
+import "./project-sites.css";
+import "./page-structure.css";
 import { ViewportMotion } from "@/components/viewport-motion";
 import { Footer } from "@/components/footer";
+import { InterfaceSoundProvider } from "@/components/interface-sounds";
+import { PageFade } from "@/components/page-fade";
 import { Navigation } from "@/components/navigation";
 import { personal } from "@/data/personal";
 
@@ -28,14 +35,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}` }} /></head>
+      <body><InterfaceSoundProvider>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navigation />
         <ViewportMotion />
-        {children}
+        <PageFade>{children}</PageFade>
         <Footer />
-      </body>
+      </InterfaceSoundProvider></body>
     </html>
   );
 }

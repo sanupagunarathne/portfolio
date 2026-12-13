@@ -10,10 +10,10 @@ test.use({ launchOptions: {
 
 test("reduced motion keeps a static sculpture and the toolkit functional", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const sculpture = page.getByRole("group", { name: "Geometric sculpture", exact: true });
+  await page.goto("/expertise");
+  const sculpture = page.getByRole("group", { name: "Retro computer", exact: true });
   await sculpture.scrollIntoViewIfNeeded();
-  await expect(sculpture.getByRole("img", { name: /Static geometric/ })).toBeVisible();
+  await expect(sculpture.getByRole("img", { name: /Static retro/ })).toBeVisible();
   await expect(sculpture.locator("canvas")).toHaveCount(0);
   await expect(sculpture.getByRole("status")).toContainText("Reduced motion");
   await page.locator(".technology-group").getByRole("button", { name: "Java", exact: true }).click();
@@ -29,12 +29,13 @@ test("unavailable WebGL falls back without disabling the toolkit", async ({ page
     } as typeof original;
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const sculpture = page.getByRole("group", { name: "Geometric sculpture", exact: true });
+  await page.goto("/expertise");
+  const sculpture = page.getByRole("group", { name: "Retro computer", exact: true });
   await sculpture.scrollIntoViewIfNeeded();
   await expect(sculpture.getByRole("status")).toContainText("unavailable");
   await expect(sculpture.locator("canvas")).toHaveCount(0);
-  await expect(sculpture.getByRole("img", { name: /Static geometric/ })).toBeVisible();
+  await expect(sculpture.getByRole("img", { name: /Static retro/ })).toBeVisible();
+  await page.getByRole("button", { name: "Pause floating icons" }).click();
   await page.locator(".technology-group").getByRole("button", { name: "React", exact: true }).click();
   await expect(page.getByRole("region", { name: "Technology details" }).getByRole("heading", { name: "React", exact: true })).toBeVisible();
 });
@@ -56,9 +57,8 @@ test("3D loads near the viewport, rotates, pauses, resets and recovers from cont
       return context;
     } as typeof original;
   });
-  await page.goto("/");
-  const sculpture = page.getByRole("group", { name: "Geometric sculpture", exact: true });
-  await expect(sculpture.locator("canvas")).toHaveCount(0);
+  await page.goto("/expertise");
+  const sculpture = page.getByRole("group", { name: "Retro computer", exact: true });
   await sculpture.scrollIntoViewIfNeeded();
   await expect(sculpture.getByRole("status")).toContainText("Drag to explore", { timeout: 20_000 });
   const draws = () => page.evaluate(() => window.sceneDraws);
@@ -66,11 +66,10 @@ test("3D loads near the viewport, rotates, pauses, resets and recovers from cont
   const initial = await draws();
   await sculpture.getByRole("button", { name: "Rotate sculpture right" }).click();
   await expect.poll(draws).toBeGreaterThan(initial);
-  await sculpture.getByRole("button", { name: "Animate", exact: true }).click();
   await expect(sculpture.getByRole("button", { name: "Pause", exact: true })).toHaveAttribute("aria-pressed", "true");
   const moving = await draws();
   await expect.poll(draws).toBeGreaterThan(moving);
-  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
   await expect.poll(async () => { const before = await draws(); await page.waitForTimeout(200); return (await draws()) - before; }).toBe(0);
   await sculpture.scrollIntoViewIfNeeded();
   const resumed = await draws();
@@ -84,6 +83,6 @@ test("3D loads near the viewport, rotates, pauses, resets and recovers from cont
   await expect(sculpture.getByRole("status")).toContainText("Drag to explore");
   await sculpture.locator("canvas").evaluate(canvas => canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true })));
   await expect(sculpture.getByRole("status")).toContainText("unavailable");
-  await expect(sculpture.getByRole("img", { name: /Static geometric/ })).toBeVisible();
+  await expect(sculpture.getByRole("img", { name: /Static retro/ })).toBeVisible();
   await expect(sculpture.locator("canvas")).toHaveCount(0);
 });

@@ -122,3 +122,47 @@ Automated axe checks run against the homepage and all four project pages on desk
 ## Motion refinement
 
 See [motion behavior and preferences](docs/MOTION.md). The homepage now has word/portrait entrances, viewport body reveals, independent logo drift, animated panel/timeline/gallery/status entrances and pointer/tap Playground controls. Navigation links form a compact centered group with equal padding and a smoothly moving active marker. Reduced motion, icon pause and existing opt-in 3D controls remain supported; real galleries still require supplied media. `tests/motion.spec.ts` checks timing, vectors, pause, responsive nav geometry and interaction states.
+
+## Bubble field and light/dark themes
+
+The toolkit now uses free-roaming water-like bubbles inside a bounded area, retaining category filters and the separate detail panel. Pause or focus a target to select it reliably; reduced motion gets a static layout. The navbar's right-side theme switch remembers a light/dark preference. Section phrases type in on entry; case-study sidebar offsets follow the measured header height. See [implementation and accessibility notes](docs/BUBBLES-AND-THEMES.md).
+
+## Caret, retro computer and contact update
+
+Dark is the new default, with explicit saved light preferences retained. Headings use continuous character typing and one advancing caret. Social links include platform logos. Expertise replaces the abstract sculpture with the attributed Sketchfab Retro computer by Urpo, loaded only on explicit request and removable with Close. The third-party viewer depends on external connectivity; embed tests mock the provider and do not certify live model rendering. The public Contact address is sanupar07@gmail.com. Prepared drafts can open in the visitor's email app without an API; see [email setup and free alternatives](docs/EMAIL-SETUP.md) for server-side Resend configuration.
+
+## Local retro computer and About loop
+
+The Sketchfab embed has been replaced by an original code-built CRT desktop, keyboard and mouse in the local Three.js scene. It starts automatically near the viewport and rotates by default, with pause/drag/rotation/reset/static controls and reduced-motion/WebGL fallback. There are no model downloads, iframes or external model requests. This is a retro-hardware interpretation, not an exact copy of Urpo's asset.
+
+`src/data/about.ts` holds 12 editable paragraphs using supplied identity, education and interests. About types a paragraph with the caret, holds it for five seconds after typing, fades for 450ms and advances, wrapping after the last paragraph. Pause/resume and previous/next controls are included. Offscreen/background pauses preserve the timer; reduced motion shows a static manually selectable paragraph. The text area reserves space for the longest paragraph. Contact and theme configuration are unchanged.
+
+Caret typing completes in about 1.5 seconds per phrase/paragraph. About still holds completed text for five seconds before fading. Footer social links use smaller labels/icons and tighter, responsive alignment while retaining touch-target size.
+
+## Crimson workspace universe
+
+The homepage Work doorway opens `/work`, a viewport-sized star field with project destinations. Scroll or swipe to move through depth; arrow/Page/Home/End keys, the depth slider and previous/next controls also work. The project-index button lets visitors travel directly or open a case study. Case-study return links restore the corresponding destination. Main-page scrolling is unchanged.
+
+The scene uses local Canvas 2D stars/satellites/fragments and HTML project links, with capped DPR and a 30fps ambient budget. Pause stops ambient movement; reduced motion makes travel immediate. Rendering suspends in hidden tabs. Semantic project links remain available without JavaScript/Canvas. Project details and unknown-route behavior are retained.
+
+Primary actions use #A60321. Doto remains the display face; Geist and small mono labels tighten the supporting typography. The hero uses a halftone edit of the supplied portrait. The speaker control enables gentle synthesized hover/click tones and remembers mute; browsers require user activation before playback. No audio files or external scene resources are downloaded.
+
+## Continuous cinematic homepage (latest)
+
+Work now lives on the homepage: scroll from the Hero into a full-viewport portal, Enter to move through the same 3D scene, explore the four distinct project objects, and continue into About. Scrolling reverses the whole journey. Native scrolling is preserved; there is no wheel interception or body lock. `/work` redirects to this experience for older links. The Hero has a transparent portrait and ten independent AI-logo orbits, and the floating glass navbar adapts over space. No new runtime dependencies. See [cinematic architecture and fallbacks](docs/CINEMATIC.md).
+
+## Website-first project pages
+
+Project detail routes now open with the actual site hero, then a centered Visit action and URL, then the case study. Set the authentic image path in `src/data/projects.ts` (`screenshot`) and the supplied site URL in `demo`. Other projects remain explicitly pending until their images/URLs are provided. The Paddock Labs proposal content is documented in [proposal source notes](docs/PADDOCK-PROPOSAL.md); its actual hero screenshot is now connected.
+
+Both Paddock Labs and EatWhat now use their supplied website screenshots and Visit URLs. EatWhat's case study is summarized from the supplied README; see [source notes](docs/EATWHAT-SOURCE.md). Captures preserve their full image proportions on phones. Proposal content and README-described implementation use separate labels and diagrams.
+
+## Minimal Home and dedicated pages (latest)
+
+Home now contains only the name and a short introduction over fading dots. Every section has its own navbar route; About holds the portrait and AI orbits, and Work keeps the project universe. Terminal-style `cd ..` links go up to Home or Work, and the face brand mark is removed. Existing project pages and interactive features are preserved. See [route map and compatibility notes](docs/PAGE-STRUCTURE.md).
+
+Navigation now uses a compact bottom-centered Menu/current-page pill. Open Menu for the eight page routes, theme and sound preferences. Page content fades on navigation unless reduced motion is enabled; see `docs/PAGE-STRUCTURE.md` for the current structure.
+
+Latest visual revision: Home uses Doto for its introduction; the dock shortcut always returns Home. About pairs an editorial introduction with the supplied portrait, a redesigned signature and a local origami-bird loop. Work uses spaced planetary destinations and a camera approach before opening projects. Plain return labels replace terminal-command labels. Reduced motion and static project links remain supported.
+
+Design review: `/concepts` contains eight interactive Three.js direction sketches plus thirty proposed Playground experiments (six groups of five). These are schematic previews, not thirty completed features. Open `public/concept-board.html` for an offline board; `docs/previews` contains actual Three.js captures and catalogue screenshots. Existing Expertise and Playground remain unchanged until a direction is chosen.
