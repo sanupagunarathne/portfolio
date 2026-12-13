@@ -1,5 +1,6 @@
 "use client";
 
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +11,7 @@ import { InterfaceSoundToggle } from "./interface-sounds";
 const links = [["/", "Home"], ["/work", "Work"], ["/about", "About"], ["/expertise", "Expertise"], ["/journey", "Journey"], ["/playground", "Playground"], ["/beyond", "Beyond"], ["/contact", "Contact"]];
 
 export function Navigation() {
+  const reduced = useReducedMotion();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);

@@ -8,6 +8,7 @@ import { projects } from "@/data/projects";
 import { caseStudies } from "@/data/case-studies";
 import { ProjectSiteHero } from "@/components/project-site-hero";
 import { MediaGallery } from "@/components/interest-gallery";
+import { Reveal } from "@/components/reveal";
 import { MacWindow } from "@/components/mac-window";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,13 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find(item => item.slug === slug);
   if (!project) notFound();
-  const origin = getSiteOrigin();
-  const canonical = origin ? new URL(`/projects/${slug}`, origin).href : undefined;
   return {
-    alternates: canonical ? { canonical } : undefined,
     title: project.title,
     description: project.summary,
-    openGraph: { title: `${project.title} — Sanupa Gunarathne`, description: project.summary, type: "article", url: canonical },
+    openGraph: { title: `${project.title} — Sanupa Gunarathne`, description: project.summary, type: "article" },
     twitter: { card: "summary", title: project.title, description: project.summary },
   };
 }
