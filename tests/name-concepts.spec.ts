@@ -1,7 +1,43 @@
 import{test,expect}from'@playwright/test';
-test('name waits seven seconds then types, holds and fades through seven scripts',async({page})=>{await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));await page.goto('/');const h=page.locator('.name-cycle');await expect(h).toHaveAttribute('data-language','en');await page.clock.runFor(6900);await expect(h).toHaveAttribute('data-phase','initial');await page.clock.runFor(101);await expect(h).toHaveAttribute('data-phase','out');await page.clock.runFor(470);await expect(h).toHaveAttribute('data-language','si');for(const lang of ['ta','hi','ar','ja','zh','en']){await page.clock.runFor(1520);await expect(h).toHaveAttribute('data-phase','holding');await page.clock.runFor(5020);await expect(h).toHaveAttribute('data-phase','out');await page.clock.runFor(470);await expect(h).toHaveAttribute('data-language',lang);}await expect(h).toHaveAccessibleName('Sanupa Gunarathne');});
-test('reduced motion keeps name static',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));await page.goto('/');await page.clock.runFor(20000);await expect(page.locator('.name-cycle')).toHaveAttribute('data-language','en');});
-test('preview gallery offers eight Expertise and thirty Playground concepts',async({page})=>{await page.goto('/concepts');await expect(page.locator('.concept-options button')).toHaveCount(8);await page.getByRole('button',{name:'Living blueprint',exact:false}).click();await expect(page.locator('.concept-gallery h2')).toHaveText('Living blueprint');await page.getByRole('button',{name:'Playground / 30'}).click();await expect(page.locator('.concept-options button')).toHaveCount(30);await page.getByRole('button',{name:'Physics',exact:true}).click();await expect(page.locator('.concept-options button')).toHaveCount(5);});
-test('all names fit narrow layout and portrait has no scaled crown crop',async({page})=>{await page.setViewportSize({width:320,height:844});await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));await page.goto('/');for(let i=0;i<7;i++){await page.clock.runFor(i===0?7500:6950);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);}await page.goto('/about');await expect(page.locator('.hero-photo')).toHaveCSS('transform','none');await expect(page.locator('.portrait-placeholder')).toHaveCSS('overflow','visible');});
+test("English name stays visible and the starfield shakes only during impact", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const heading = page.getByRole("heading", { level: 1 });
+  const sky = page.locator(".home-sky");
+  await expect(heading).toHaveText("Sanupa Gunarathne");
+  await expect(sky).toHaveAttribute("data-ready", "true");
+  const dock = await page.locator(".compact-dock").boundingBox();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector(".home-sky")!).translate !== "none", null, {timeout: 20000});
+  await expect(sky).toHaveCSS("translate", "none");
+  expect(await page.locator(".compact-dock").boundingBox()).toEqual(dock);
+  await page.getByRole("button", {name: "Pause starfield"}).click();
+  const pixels = () => sky.evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  const frozen = await pixels();
+  await page.waitForTimeout(250);
+  expect(await pixels() === frozen).toBe(true);
+  await page.getByRole("button", {name: "Resume starfield"}).click();
+  await expect.poll(async () => (await pixels()) !== frozen).toBe(true);
+  await expect(heading).toHaveText("Sanupa Gunarathne");
+  await expect(heading).toHaveAttribute("lang", "en");
+});
 
+test("reduced motion gives a static starfield and English name", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.clock.install();
+  await page.goto("/");
+  await expect(page.locator(".home-sky")).toHaveAttribute("data-ready", "true");
+  await page.clock.fastForward(20000);
+  await expect(page.locator(".sky-toggle")).toBeHidden();
+  await expect(page.locator(".home-sky")).toHaveCSS("translate", "none");
+  await expect(page.getByRole("heading", {level:1})).toHaveText("Sanupa Gunarathne");
+});
+test('preview gallery offers eight Expertise and thirty Playground concepts',async({page})=>{await page.goto('/concepts');await expect(page.locator('.concept-options button')).toHaveCount(8);await page.getByRole('button',{name:'Living blueprint',exact:false}).click();await expect(page.locator('.concept-gallery h2')).toHaveText('Living blueprint');await page.getByRole('button',{name:'Playground / 30'}).click();await expect(page.locator('.concept-options button')).toHaveCount(30);await page.getByRole('button',{name:'Physics',exact:true}).click();await expect(page.locator('.concept-options button')).toHaveCount(5);});
+test("English name fits a narrow layout and portrait has no scaled crown crop", async ({page}) => {
+  await page.setViewportSize({width:320, height:844});
+  await page.goto("/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto("/about");
+  await expect(page.locator(".hero-photo")).toHaveCSS("transform","none");
+  await expect(page.locator(".portrait-placeholder")).toHaveCSS("overflow","visible");
+});
 test('concepts pass the accessibility scan',async({page})=>{const{default:AxeBuilder}=await import('@axe-core/playwright');await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/concepts');const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(audit.violations).toEqual([]);});

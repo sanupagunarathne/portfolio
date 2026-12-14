@@ -1,6 +1,6 @@
 # Minimal Home and section pages
 
-The latest user direction replaces the long homepage with a compact identity page. Home contains the name and existing personal introduction, a fading dot pattern and the shared navbar. It loads neither the portrait/orbits nor Work/Expertise renderers. Footer content is hidden on Home to keep that composition minimal.
+The latest user direction replaces the long homepage with a compact identity page. Home contains the name and existing personal introduction, an animated starfield and the shared navbar. It loads neither the portrait/orbits nor Work/Expertise renderers. Footer content is hidden on Home to keep that composition minimal.
 
 | Route | Content |
 | --- | --- |
@@ -40,21 +40,17 @@ Work now has alternating planetary positions with 26 depth units between project
 
 Fine-pointer devices use a local black arrow cursor with a white outline; touch and text inputs retain appropriate native behavior.
 
-## Spacing and blue-bird refinement
+## Spacing
 
 Repeated route headings are removed visually while each route keeps a screen-reader h1. Typography is smaller, with normalized word spacing and restrained tracking. About uses concise copy linking verified project tools to their documentation, a larger right-hand portrait and signature beside the contact link. The footer is one copyright/social-logo row, with accessible platform names and no visit arrows. Work has a centered entry action and no numbered travel buttons; native travel and direct project links remain.
 
-The old About origami scene is removed. A small local SVG blue bird visits Home, perches and departs on a 24-second cycle. Hover/focus/click can play a synthesized two-note chirp only when the shared sound preference is enabled; the departure timer follows the flight cycle. Background/offscreen audio is suppressed, reduced motion keeps the bird still and disables timed chirps, and unmount closes its audio context. No downloaded audio or third-party model is needed. Fine pointers use a smaller 16×20px outlined cursor.
-
-## Compute Birds adaptation
-
-The user's supplied Three.js Compute Birds HTML is source material, not a page shell to inject. Runtime adapts its three-triangle bird mesh, phase-based wing flap and separation/alignment/cohesion/pointer-repulsion behavior in `src/lib/home-flock.ts`. For the compact Home space, 16 mobile / 24 desktop agents run as a bounded CPU simulation with Three.js WebGL rendering, rather than the example's 8,192-agent WebGPU/TSL all-pairs compute workload. This is a portability adaptation, not a claim to run the supplied WebGPU backend verbatim. Source reference: https://threejs.org/examples/webgpu_compute_birds.html (Three.js contributors, MIT). No inspector, full-window sky or camera orbit UI is mounted. Renderer lifetime follows Home, document visibility, intersection and reduced motion; resources and listeners are disposed. Missing WebGL, context loss and reduced motion retain the static bird. Shared sound opt-in remains.
+Fine pointers use a 16×20px outlined cursor.
 
 Removed residual top padding from section routes, About and case-study shells. Home remains intentionally centered. Expertise remains the existing implementation pending the user's choice of a new design direction.
 
-## Name habitat and design previews
+## Home starfield and design previews
 
-The Home flock is larger and follows a wide elliptical habitat around the name. NameCycle keeps the English identity for seven seconds, fades 450ms, then reveals the next script over 1.5 seconds, holds five seconds and repeats across English/Sinhala/Tamil/Hindi/Arabic/Japanese/Chinese. Spellings in `name-cycle.tsx` are editable phonetic transliterations for owner review, not verified official spellings. The accessible h1 remains the English name without repeated announcements. Reduced-motion initial loads stay static. Non-Latin text reveals as intact shaped strings rather than splitting Arabic/Indic joins into character elements. Subset Noto fonts are bundled locally with license notices. About removes the enlarged-image clipping and reserves headroom for the crown.
+Home shows only the English identity and description, without the bird simulation, fallback or chirps. The local home-stars.webp sky supplies the faint dust lane and distant stars even before hydration. A transparent canvas animates nearby stars. One of those stars bursts after 3–6 seconds, then the next after a random 7–15 seconds. The particle expansion and 360 ms decaying shake share one animation clock. The navigation stays steady. Pause freezes the field, background tabs suspend the clock and reduced motion leaves only the static sky. The shared dark base, Work backdrop and scene fog use pure black. The saved light option remains available.
 
 `/concepts` is an unindexed design-review gallery, separate from the current Expertise/Playground routes. It contains eight rotatable Three.js visual sketches and a proposed catalogue of thirty advanced experiments in six groups of five. Descriptions explain proposed full mechanics; the sketches are not thirty completed experiments. Only the selected scene runs; rendering suspends when the stage is offscreen/hidden and respects reduced motion. Suggested final catalogue: category/search index, favourites, one active experiment, keyboard controls, compact return-to-index.
 

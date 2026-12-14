@@ -1,11 +1,11 @@
 import {expect,test} from "@playwright/test";
 const routes=["work","about","expertise","journey","playground","beyond","contact"];
-test("Home stays minimal with fading dots and no portrait or other sections",async({page})=>{
+test("Home stays minimal with a full-page starfield and no portrait or other sections",async({page})=>{
  const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/");
  await expect(page.getByRole("heading",{level:1})).toHaveText("Sanupa Gunarathne");
  await expect(page.locator(".home-intro p")).toContainText("Software Engineering undergraduate");
- expect(await page.locator(".minimal-home").evaluate(e=>getComputedStyle(e,"::before").maskImage)).toContain("radial-gradient");
- await expect(page.locator("main img, main canvas, .brand-bot, main .portfolio-section")).toHaveCount(0);
+ await expect(page.locator(".home-sky")).toHaveCSS("background-image", /home-stars/);
+ await expect(page.locator("main img, .world, .journey-renderer, .brand-bot, main .portfolio-section")).toHaveCount(0);
  expect(errors).toEqual([]);
 });
 test("route navigation supports mobile menu keyboard escape and active page",async({page})=>{
@@ -29,6 +29,6 @@ test("menu dismisses outside and exposes an accessible active destination",async
  await page.goto('/');
  await page.getByRole('button',{name:'Open menu'}).click();
  await expect(page.locator('#dock-navigation').getByRole('link',{name:'Home',exact:true})).toHaveAttribute('aria-current','page');
- await page.getByRole('heading',{level:1}).click();
+ await page.getByRole('main').click({position:{x:12, y:12}});
  await expect(page.locator('#dock-navigation')).toBeHidden();
 });
