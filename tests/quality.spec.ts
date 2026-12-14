@@ -7,6 +7,7 @@ for (const path of paths) {
   test(`WCAG accessibility audit: ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)");
     const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     expect(audit.violations).toEqual([]);
   });

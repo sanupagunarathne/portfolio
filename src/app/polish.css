@@ -2,7 +2,7 @@
 :root { --header-height: 124px; --section-line: var(--color-taupe); }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-ivory: #20231f;
+  --color-ivory: #000000;
   --color-soft-gray: #30352e;
   --color-blush: #493d37;
   --color-taupe: #74776c;
