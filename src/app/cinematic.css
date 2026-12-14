@@ -34,7 +34,7 @@
 .journey-exit { display:none; }
 .cinematic-work[data-enhanced] { height:800svh; margin-top:-5vh; }
 .cinematic-work[data-enhanced] .journey-viewport { position:sticky; top:0; height:100svh; overflow:hidden; isolation:isolate; padding:0; background:transparent; }
-.cinematic-work[data-enhanced] .journey-viewport::before { content:""; position:absolute; inset:0; background:#090b10; opacity:calc(var(--arrival,0) * (1 - var(--exit,0))); z-index:-2; }
+.cinematic-work[data-enhanced] .journey-viewport::before { content:""; position:absolute; inset:0; background:#000000; opacity:calc(var(--arrival,0) * (1 - var(--exit,0))); z-index:-2; }
 .journey-renderer { position:absolute; inset:0; z-index:-1; opacity:calc(var(--arrival,0) * (1 - var(--exit,0))); }
 .cinematic-work[data-enhanced] .journey-entrance { position:absolute; top:25%; width:calc(100% - 3rem); left:50%; transform:translateX(-50%); color:#f2f0e6; opacity:var(--entrance,1); pointer-events:auto; }
 .cinematic-work[data-enhanced] .journey-entrance .eyebrow { color:#d1b9c3; }

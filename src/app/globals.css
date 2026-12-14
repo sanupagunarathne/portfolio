@@ -480,4 +480,3 @@ html { scroll-padding-top: 11rem; }
 @media (prefers-reduced-motion: reduce) {
   .hero-word, .technology-token, .button svg, .text-link svg, .social-links svg, .brand-bot i { transform: none !important; }
 }
-@media (hover: none) { .float-toggle { display: none; } }

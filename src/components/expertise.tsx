@@ -10,6 +10,7 @@ import { MacWindow } from "./mac-window";
 export function Expertise() {
   const opener = useRef<HTMLButtonElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
+  const [paused, setPaused] = useState(false);
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState<string | null>(null);
   const cosmos = useBubbleField(category, paused);
@@ -19,7 +20,7 @@ export function Expertise() {
     <div className="category-filters" role="group" aria-label="Technology category">
       {["All", ...skillCategories].map(item => <button key={item} type="button" aria-pressed={category === item} onClick={() => { setCategory(item); setSelected(null); }}>{item}</button>)}
     </div>
-    <div className="float-toolbar"><p className="content-note">A little space to wander. Select a tool to look closer.</p><button type="button" className="float-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Resume floating" : "Pause floating"}</button></div>
+    <div className="float-toolbar"><p className="content-note">A little space to wander. Select a tool to look closer.</p><button type="button" className="float-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Resume floating icons" : "Pause floating icons"}</button></div>
     <div className="expertise-layout">
       <div ref={cosmos} className={`technology-groups technology-cosmos ${paused ? "is-still" : ""}`} role="group" aria-label="Floating technology constellation">{skillCategories.filter(item => category === "All" || item === category).map(group => <div className="technology-group" key={group}><h3>{group}</h3><ul>{skills.filter(item => item.category === group).map(item => <li key={item.name}><button type="button" aria-pressed={selected === item.name} aria-controls="technology-details" onClick={event => {
         opener.current = event.currentTarget;

@@ -41,7 +41,7 @@ function World({ state, onLost, onSelect }: { onSelect:(index:number)=>void; sta
     if (state.current.running && state.current.visible) invalidate();
   });
   return <>
-    <fog attach="fog" args={["#090b10", 22, 45]} />
+    <fog attach="fog" args={["#000000", 22, 45]} />
     <ambientLight intensity={1.5} /><directionalLight position={[4, 6, 8]} intensity={3} color="#f7f7ed" />
     <pointLight position={[-5, 2, -25]} intensity={25} color="#a60321" />
     <points><bufferGeometry attributes-position={positions} /><pointsMaterial size={.065} color="#e6e5e1" sizeAttenuation transparent opacity={.8} /></points>
