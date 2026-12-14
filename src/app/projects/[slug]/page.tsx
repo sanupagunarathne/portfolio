@@ -1,5 +1,4 @@
 import { BackLink } from "@/components/back-link";
-import { getSiteOrigin } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +7,6 @@ import { projects } from "@/data/projects";
 import { caseStudies } from "@/data/case-studies";
 import { ProjectSiteHero } from "@/components/project-site-hero";
 import { MediaGallery } from "@/components/interest-gallery";
-import { Reveal } from "@/components/reveal";
 import { MacWindow } from "@/components/mac-window";
 
 type Props = { params: Promise<{ slug: string }> };

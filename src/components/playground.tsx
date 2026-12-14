@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Reveal } from "./reveal";
 import { MacWindow } from "./mac-window";
 
 export function Playground() {
@@ -16,5 +17,5 @@ export function Playground() {
       shapes.current?.style.setProperty("--pointer-x", `${(event.clientX - bounds.left - bounds.width / 2) * .06}px`);
       shapes.current?.style.setProperty("--pointer-y", `${(event.clientY - bounds.top - bounds.height / 2) * .06}px`);
     }} onPointerLeave={() => { shapes.current?.style.setProperty("--pointer-x", "0px"); shapes.current?.style.setProperty("--pointer-y", "0px"); }}><span /><span /><span /></button><p className="content-note">A study in balance. Move your pointer, tap, or press Enter to rearrange.</p></MacWindow>
-  </div>;
+  </Reveal>;
 }
