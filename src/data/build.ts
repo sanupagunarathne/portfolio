@@ -1,0 +1,48 @@
+// "How I build": each technology appears at the stage where a project actually uses it.
+// Every stage paraphrases a supplied source (proposal, README) or this repository's own implementation.
+// Edit wording here; do not add reasons, results or roles the sources do not state.
+
+export type BuildStage = { id: string; name: string; does: string; tools: string[]; decision: string; mine?: string };
+export type BuildSystem = {
+  slug: string; title: string; question: string; evidence: string; evidenceKind: "proposal" | "readme" | "implemented";
+  caseStudy: string | null; stages: BuildStage[];
+};
+
+export const buildSystems: BuildSystem[] = [
+  {
+    slug: "paddock-labs", title: "Paddock Labs", caseStudy: "/projects/paddock-labs", evidenceKind: "proposal",
+    question: "How could a kart session turn into specific coaching for the next one?",
+    evidence: "Proposed architecture from the SDGP supervisor proposal (22 October 2026). Planned, not field-tested. My role: AI & ML lead.",
+    stages: [
+      { id: "capture", name: "Capture", does: "A removable logger on the kart samples position and motion against one clock.", tools: ["ESP32-S3", "GNSS", "IMU", "C/C++ firmware"], decision: "Write timestamped records to local microSD first, so a session survives an interrupted wireless transfer." },
+      { id: "transfer", name: "Transfer & validate", does: "Sessions move to an existing laptop and are checked before anything is analysed.", tools: ["Wi-Fi / USB", "Python"], decision: "Keep the raw data alongside processed results, for reproducibility." },
+      { id: "analyse", name: "Analyse", does: "Valid laps are aligned; sectors, speed profiles and corner entry, minimum and exit speeds are extracted.", tools: ["Python", "Decision tree / random forest (exploratory)"], decision: "Evaluate any model by holding out whole sessions and drivers, and compare it against a rule baseline.", mine: "My area · AI & ML lead" },
+      { id: "coach", name: "Coach", does: "Instructor-reviewed rules turn measurements into practice priorities.", tools: ["Rule baseline", "Instructor review"], decision: "At most two priorities per session, each linked to a measurement, a reference and data-quality evidence." },
+      { id: "present", name: "Present", does: "A dashboard for session summaries, lap comparison, corner detail and progress history.", tools: ["React", "Relational database", "Figma wireframe"], decision: "Withhold pedal-specific advice whenever pedals were not measured." },
+    ],
+  },
+  {
+    slug: "eatwhat", title: "EatWhat", caseStudy: "/projects/eatwhat", evidenceKind: "readme",
+    question: "How does a group pick one meal without one person deciding for everyone?",
+    evidence: "Architecture as described by the project README; not independently re-verified here. Individual role not specified.",
+    stages: [
+      { id: "client", name: "Interface", does: "A mobile-first static frontend for creating a table, joining by code or link, and voting.", tools: ["HTML", "CSS", "JavaScript"], decision: "Swipe gestures always have button equivalents, with visible keyboard focus." },
+      { id: "api", name: "API", does: "A native Node.js HTTP handler serves both the API and assets locally.", tools: ["Node.js", "Vercel"], decision: "On Vercel the same handler is exported without opening a listener; only /api/* is routed to it." },
+      { id: "state", name: "State", does: "Each room is a PostgreSQL JSONB record keyed by its room code.", tools: ["PostgreSQL", "Neon", "pg"], decision: "Transactions with SELECT … FOR UPDATE protect concurrent joins, readiness changes and votes." },
+      { id: "sync", name: "Sync", does: "Clients poll for room updates every 1.5 seconds.", tools: ["Polling", "Page Visibility"], decision: "Polling pauses in hidden tabs, and temporary connection loss is reported to the person." },
+      { id: "identity", name: "Identity", does: "Participants are recognised by HTTP-only cookies; reloads restore membership and votes.", tools: ["HTTP-only cookies"], decision: "Responses expose only a participant's own votes and everyone else's completion status." },
+    ],
+  },
+  {
+    slug: "portfolio", title: "This portfolio", caseStudy: null, evidenceKind: "implemented",
+    question: "How can a site feel cinematic and still work for everyone?",
+    evidence: "Implemented in this site's own code. Verified by the build and automated tests, not by real-device lab testing.",
+    stages: [
+      { id: "render", name: "Render", does: "Pages are server-rendered, so content and navigation are readable before JavaScript loads.", tools: ["Next.js", "React", "TypeScript"], decision: "Interactive pieces are small client components; everything else stays on the server." },
+      { id: "style", name: "Style", does: "One token set drives the light and dark themes, glass surfaces and the crimson accent.", tools: ["Tailwind CSS", "CSS"], decision: "Glass surfaces fall back to opaque ones when transparency is reduced." },
+      { id: "motion", name: "Motion", does: "Typing captions, reveals and page fades.", tools: ["Motion", "CSS"], decision: "Reduced-motion preferences turn animation off rather than shortening it." },
+      { id: "3d", name: "3D", does: "The Work universe and the Expertise computer are lazy-loaded WebGL scenes.", tools: ["Three.js", "React Three Fiber"], decision: "Pixel ratio is capped, rendering pauses offscreen and in background tabs, and a static fallback replaces WebGL when it is missing." },
+      { id: "verify", name: "Verify", does: "Browser tests cover routes, layout overflow, keyboard use, motion and accessibility scans.", tools: ["Playwright", "axe-core", "ESLint"], decision: "Automated checks are reported as automated: they are not a substitute for real-device testing." },
+    ],
+  },
+];

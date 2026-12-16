@@ -7,7 +7,9 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { InterfaceSoundToggle } from "./interface-sounds";
 
-const links = [["/", "Home"], ["/work", "Work"], ["/about", "About"], ["/expertise", "Expertise"], ["/journey", "Journey"], ["/playground", "Playground"], ["/beyond", "Beyond"], ["/contact", "Contact"]];
+const links = [["/", "Home"], ["/work", "Work"], ["/build", "How I build"], ["/now", "Now"], ["/about", "About"], ["/contact", "Contact"]];
+const more = [["/expertise", "Expertise"], ["/journey", "Journey"], ["/playground", "Playground"], ["/beyond", "Beyond"]];
+const allLinks = [...links, ...more];
 
 export function Navigation() {
   const pathname = usePathname();
@@ -39,8 +41,10 @@ export function Navigation() {
     <div id="dock-navigation" className="dock-panel" hidden={!open}>
       <p className="dock-caption">~/ explore</p>
       <nav aria-label="Portfolio pages">{links.map(([href, label]) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(false)}><span>{label}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>)}</nav>
+      <p className="dock-caption dock-caption-more">~/ more</p>
+      <nav aria-label="More pages" className="dock-more">{more.map(([href, label]) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(false)}><span>{label}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>)}</nav>
       <div className="dock-preferences"><span>Make yourself at home.</span><InterfaceSoundToggle /><ThemeToggle /></div>
     </div>
-    <noscript><nav className="no-script-navigation" aria-label="Pages without JavaScript">{links.map(([href, label]) => <Link href={href} key={href}>{label}</Link>)}</nav></noscript>
+    <noscript><nav className="no-script-navigation" aria-label="Pages without JavaScript">{allLinks.map(([href, label]) => <Link href={href} key={href}>{label}</Link>)}</nav></noscript>
   </header>;
 }

@@ -1,5 +1,5 @@
 import {expect,test} from "@playwright/test";
-const routes=["work","about","expertise","journey","playground","beyond","contact"];
+const routes=["work","build","now","about","expertise","journey","playground","beyond","contact"];
 test("Home stays minimal with a full-page starfield and no portrait or other sections",async({page})=>{
  const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/");
  await expect(page.getByRole("heading",{level:1})).toHaveText("Sanupa Gunarathne");
@@ -16,7 +16,7 @@ test("route navigation supports mobile menu keyboard escape and active page",asy
  await page.locator(".dock-current").click();await expect(page).toHaveURL(/\/$/);
 });
 test("all section pages have Home navigation and readable content",async({page})=>{
- await page.emulateMedia({reducedMotion:"reduce"});for(const route of routes){await page.goto(`/${route}`);await expect(page.getByRole("heading",{level:1})).toHaveText(route[0].toUpperCase()+route.slice(1));await expect(page.locator(".dock-current")).toHaveAttribute("href","/");expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+ await page.emulateMedia({reducedMotion:"reduce"});for(const route of routes){await page.goto(`/${route}`);await expect(page.getByRole("heading",{level:1})).toHaveText(route==="build"?"How I build":route[0].toUpperCase()+route.slice(1));await expect(page.locator(".dock-current")).toHaveAttribute("href","/");expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
 });
 test("old section URLs resolve to dedicated routes",async({page})=>{await page.goto('/#about');await expect(page).toHaveURL(/\/about$/);await page.goto('/?project=eatwhat#work');await expect(page).toHaveURL(/\/work\?project=eatwhat$/);});
 

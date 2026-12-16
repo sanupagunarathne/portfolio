@@ -22,7 +22,7 @@ test("camera travel is continuous and passes every object in both directions", a
     await expect.poll(async()=>Number(await canvas.getAttribute("data-camera-z"))).toBeCloseTo(cameraZ(p),1);
   }
   await seek(.99); expect(cameraZ(.99)).toBeLessThan(projectZ(3));
-  await expect(page.locator(".journey-exit").getByRole("link")).toHaveAttribute("href","/about");
+  await expect(page.locator(".journey-exit").getByRole("link")).toHaveAttribute("href","/build");
   await seek(.3); await seek(.9); await seek(.1);
   await page.getByRole("link",{name:"About",exact:true}).click(); await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator("#about")).toBeInViewport();

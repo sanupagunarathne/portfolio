@@ -6,6 +6,8 @@ The latest user direction replaces the long homepage with a compact identity pag
 | --- | --- |
 | `/` | Name and short note |
 | `/work` | Existing project universe, with direct case-study links |
+| `/build` | How I build: three systems traced stage by stage (see docs/BUILD-AND-NOW.md) |
+| `/now` | Now page: current focus, lab log, closing contact call to action |
 | `/about` | Existing portrait, AI orbits, About loop and personal details |
 | `/expertise` | Local retro computer and technology browser |
 | `/journey` | Education/experience timeline |
