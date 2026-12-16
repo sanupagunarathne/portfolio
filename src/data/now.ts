@@ -6,12 +6,12 @@ export const now = {
   summary: [
     ["Based in", "Sri Lanka"],
     ["Studying", "BSc (Hons) Software Engineering, University of Westminster, at IIT Sri Lanka"],
-    ["Building", "Paddock Labs (team project) and this portfolio"],
+    ["Building", "Paddock Labs (AI & ML lead) and this portfolio"],
     ["Reach me", "Email or LinkedIn"],
   ] as [string, string][],
   focus: [
     { label: "Studying", title: "Software Engineering at IIT", body: "Working through the BSc (Hons) Software Engineering degree at Informatics Institute of Technology, Sri Lanka, awarded by the University of Westminster.", href: "/journey", link: "The path so far" },
-    { label: "Team project", title: "Paddock Labs", body: "Part of the SDGP team whose proposal sets out kart telemetry and evidence-based driver coaching. It is at the proposal stage: no field results yet.", href: "/projects/paddock-labs", link: "Read the case study" },
+    { label: "Team project · AI & ML lead", title: "Paddock Labs", body: "AI & ML lead in the SDGP team proposing kart telemetry and evidence-based driver coaching, where machine learning is weighed against instructor-reviewed coaching rules. It is at the proposal stage: no field results yet.", href: "/projects/paddock-labs", link: "Read the case study" },
     { label: "Ongoing", title: "This portfolio", body: "Designing and building this site in public: a planetary Work universe, a locally modelled computer and a living starfield, each with a fallback for reduced motion and missing WebGL.", href: "/build#portfolio", link: "How it is built" },
   ],
   // Fill these in with your own words; they are hidden while null.

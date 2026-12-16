@@ -109,3 +109,5 @@
   .now-pulse { animation: none; }
 }
 .build-toolbox dd a { display: inline-flex; align-items: center; min-height: 28px; }
+.build-mine { margin-left: .6rem; padding: .1rem .5rem; border-radius: 999px; background: var(--color-accent); color: #fff; font-size: .7rem; letter-spacing: .04em; vertical-align: middle; display: inline-block; }
+@media (max-width: 520px) { .build-mine { margin: .35rem 0 0; display: table; } }

@@ -15,7 +15,7 @@ for (const [index, project] of projects.entries()) {
     }
     await expect(page.locator(".case-gallery figure")).toHaveCount(caseStudies[project.slug].gallery.length);
     await expect(page.locator(".case-gallery .gallery-opener")).toHaveCount(0);
-    await expect(page.locator("#role")).toContainText("To be documented");
+    await expect(page.locator("#role")).toContainText(project.slug === "paddock-labs" ? "AI & ML lead" : "To be documented");
     await expect(page.locator("#progress")).toContainText(project.slug === "paddock-labs" ? "not measured results" : project.slug === "eatwhat" ? "catalogue remains illustrative" : "No completion, deployment or measured outcomes are claimed");
     await expect(page.getByRole("link", { name: "Live demo", exact: false })).toHaveCount(0);
     const next = projects[(index + 1) % projects.length];
@@ -70,7 +70,7 @@ test("website-first opening keeps a safe Visit link and proposal provenance", as
  await expect(page.locator('.proposal-source')).toContainText('22 October 2026');
  await expect(page.locator('#features')).toContainText('Approval-dependent');
  await expect(page.locator('#progress')).toContainText('not measured results');
- await expect(page.locator('#role')).toContainText('not yet been supplied');
+ await expect(page.locator('#role')).toContainText('AI & ML lead');await expect(page.locator('#role')).toContainText('still to be documented');
  await page.goto('/projects/campus-slot');
  await expect(page.locator('.project-site-visit')).toContainText('Website URL to be supplied');
  await expect(page.locator('.project-site-visit a')).toHaveCount(0);

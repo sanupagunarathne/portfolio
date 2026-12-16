@@ -36,7 +36,7 @@ export function BuildContent() {
         {system.stages.map((stage, stageIndex) => <li key={stage.id}>
           <span className="build-node" aria-hidden="true">{String(stageIndex + 1).padStart(2, "0")}</span>
           <div className="build-stage">
-            <h4>{stage.name}</h4>
+            <h4>{stage.name}{stage.mine && <span className="build-mine">{stage.mine}</span>}</h4>
             <p>{stage.does}</p>
             <ul className="build-tools" aria-label={`${stage.name} tools`}>{stage.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
             <p className="build-decision"><span>Decision</span>{stage.decision}</p>

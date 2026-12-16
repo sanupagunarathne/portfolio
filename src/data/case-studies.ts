@@ -29,8 +29,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       {label:"02 / UNDERSTAND",title:"Session analysis",description:"Wi-Fi / USB transfer → validation → lap and corner comparison"},
       {label:"03 / IMPROVE",title:"Driver coaching",description:"Instructor-reviewed evidence → practice priorities → dashboard"}
     ],
-    role: null,
-    source: "Source: Kart Telemetry and Personalized Driver Coaching — SDGP supervisor proposal, 22 October 2026, prepared by Rusith Weerasiri on behalf of the project team. The proposal describes intended work, not completed field tests. Individual contributions are not specified.",
+    role: "AI & ML lead on the Paddock Labs SDGP team (role confirmed by Sanupa). In the proposal, machine learning covers the exploratory decision-tree/random-forest coaching comparison, evaluated against the instructor-reviewed rule baseline with whole sessions and drivers held out. Specific contributions within this role are still to be documented.",
+    source: "Source: Kart Telemetry and Personalized Driver Coaching — SDGP supervisor proposal, 22 October 2026, prepared by Rusith Weerasiri on behalf of the project team. The proposal describes intended work, not completed field tests. It does not list individual roles; Sanupa's role as AI & ML lead is confirmed by Sanupa.",
     problem: "The proposal records an initial stakeholder discussion suggesting reliance on manual lap-time records in Sri Lankan karting. That finding still needs broader validation. Lap times and averages alone do not explain corner-by-corner losses or driver inputs. The proposed platform investigates accessible telemetry and personalized feedback for beginner drivers, amateur drivers, instructors and track operators.",
     features: [
       "Self-powered, removable GNSS/IMU logger with timestamped microSD records that survive interrupted wireless transfer.",

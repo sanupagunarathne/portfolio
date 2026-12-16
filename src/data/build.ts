@@ -2,7 +2,7 @@
 // Every stage paraphrases a supplied source (proposal, README) or this repository's own implementation.
 // Edit wording here; do not add reasons, results or roles the sources do not state.
 
-export type BuildStage = { id: string; name: string; does: string; tools: string[]; decision: string };
+export type BuildStage = { id: string; name: string; does: string; tools: string[]; decision: string; mine?: string };
 export type BuildSystem = {
   slug: string; title: string; question: string; evidence: string; evidenceKind: "proposal" | "readme" | "implemented";
   caseStudy: string | null; stages: BuildStage[];
@@ -12,11 +12,11 @@ export const buildSystems: BuildSystem[] = [
   {
     slug: "paddock-labs", title: "Paddock Labs", caseStudy: "/projects/paddock-labs", evidenceKind: "proposal",
     question: "How could a kart session turn into specific coaching for the next one?",
-    evidence: "Proposed architecture from the SDGP supervisor proposal (22 October 2026). Planned, not field-tested; individual role not specified.",
+    evidence: "Proposed architecture from the SDGP supervisor proposal (22 October 2026). Planned, not field-tested. My role: AI & ML lead.",
     stages: [
       { id: "capture", name: "Capture", does: "A removable logger on the kart samples position and motion against one clock.", tools: ["ESP32-S3", "GNSS", "IMU", "C/C++ firmware"], decision: "Write timestamped records to local microSD first, so a session survives an interrupted wireless transfer." },
       { id: "transfer", name: "Transfer & validate", does: "Sessions move to an existing laptop and are checked before anything is analysed.", tools: ["Wi-Fi / USB", "Python"], decision: "Keep the raw data alongside processed results, for reproducibility." },
-      { id: "analyse", name: "Analyse", does: "Valid laps are aligned; sectors, speed profiles and corner entry, minimum and exit speeds are extracted.", tools: ["Python", "Decision tree / random forest (exploratory)"], decision: "Evaluate any model by holding out whole sessions and drivers, and compare it against a rule baseline." },
+      { id: "analyse", name: "Analyse", does: "Valid laps are aligned; sectors, speed profiles and corner entry, minimum and exit speeds are extracted.", tools: ["Python", "Decision tree / random forest (exploratory)"], decision: "Evaluate any model by holding out whole sessions and drivers, and compare it against a rule baseline.", mine: "My area · AI & ML lead" },
       { id: "coach", name: "Coach", does: "Instructor-reviewed rules turn measurements into practice priorities.", tools: ["Rule baseline", "Instructor review"], decision: "At most two priorities per session, each linked to a measurement, a reference and data-quality evidence." },
       { id: "present", name: "Present", does: "A dashboard for session summaries, lap comparison, corner detail and progress history.", tools: ["React", "Relational database", "Figma wireframe"], decision: "Withhold pedal-specific advice whenever pedals were not measured." },
     ],
