@@ -10,6 +10,7 @@ import "./cinematic.css";
 import "./project-sites.css";
 import "./page-structure.css";
 import "./build-now.css";
+import "./pages-redesign.css";
 import { ViewportMotion } from "@/components/viewport-motion";
 import { Footer } from "@/components/footer";
 import { InterfaceSoundProvider } from "@/components/interface-sounds";

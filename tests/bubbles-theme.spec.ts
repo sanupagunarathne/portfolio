@@ -1,26 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("bubble field bounds, accessible selection and reduced-motion fallback", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/expertise");
-  const field = page.locator(".technology-cosmos");
-  await field.scrollIntoViewIfNeeded();
-  await expect(field).toHaveAttribute("data-bubble-ready", "true");
-  await page.getByRole("button", { name: "Pause floating icons" }).click();
-  await expect(field).toHaveAttribute("data-running", "false");
-  const outside = await field.evaluate(element => {
-    const bounds = element.getBoundingClientRect();
-    return [...element.querySelectorAll("li")].filter(bubble => { const rect = bubble.getBoundingClientRect(); return rect.left < bounds.left || rect.top < bounds.top || rect.right > bounds.right || rect.bottom > bounds.bottom; }).length;
-  });
-  expect(outside).toBe(0);
-  const java = page.locator(".technology-group").getByRole("button", { name: "Java", exact: true });
-  await java.focus(); await page.keyboard.press("Enter");
-  await expect(page.getByRole("region", { name: "Technology details" }).getByRole("heading", { name: "Java", exact: true })).toBeVisible();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(field).toHaveAttribute("data-bubble-ready", "false");
-});
-
 test("dark theme persists, is accessible and can return to light", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/expertise");
@@ -43,10 +23,10 @@ test("dark theme persists, is accessible and can return to light", async ({ page
 
 test("case-study sidebar clears header and phrases type on entry", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/journey");
-  await page.locator("#journey-title").scrollIntoViewIfNeeded();
-  await expect(page.locator("#journey-title")).toHaveAttribute("data-typed", "true");
-  await expect(page.locator("#journey-title .type-character").first()).toHaveCSS("animation-name", "character-in");
+  await page.goto("/contact");
+  await page.locator("#contact-title").scrollIntoViewIfNeeded();
+  await expect(page.locator("#contact-title")).toHaveAttribute("data-typed", "true");
+  await expect(page.locator("#contact-title .type-character").first()).toHaveCSS("animation-name", "character-in");
   await page.goto("/projects/nex-installer#stack");
   if (!isMobile) {
     await page.locator("#stack").scrollIntoViewIfNeeded();

@@ -1,6 +1,6 @@
 export type CaseStudy = {
   source?: string;
-  sourceKind?: "proposal" | "readme";
+  sourceKind?: "proposal" | "readme" | "spec";
   flow?: { label: string; title: string; description: string }[];
   problem: string;
   role: string | null;
@@ -82,6 +82,36 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Live deployment, production abuse controls and real restaurant discovery remain outside the README's verified release evidence."
     ],
     progress: "The README documents the room, lobby, voting, result, reconnect and PostgreSQL implementation, plus API/integration and browser regression scripts. It says local verification used Node 26, while Node 24 verification is configured in CI. Live PostgreSQL, browser workflow, CI and Vercel deployment checks require a suitable environment and remain to be verified before release. The catalogue remains illustrative; real restaurant discovery, geolocation, account recovery and production abuse rate limiting are not included.",
+    gallery: []
+  },
+  "cse-analyzer": {
+    sourceKind: "spec",
+    source: "Source: the project's README and written specification. Features below are what the specification requires; this portfolio has not audited the running app. The repository is private because it holds personal investment records, none of which are reproduced here.",
+    role: null,
+    flow: [
+      {label:"01 / FETCH",title:"One local gateway",description:"A Node.js module makes the only requests to the CSE's unofficial API, refreshing last traded prices once a minute while the market is open."},
+      {label:"02 / VERIFY",title:"Sourced, validated data",description:"Zod validates every response and JSON file; report figures keep their file, page, period, unit and Group/Company basis."},
+      {label:"03 / ANALYSE",title:"Explainable research",description:"Ratios, valuation ranges and investor checklists are calculated from source data, each showing its inputs and reasons."}
+    ],
+    problem: "Researching listed Sri Lankan companies for the long term means piecing together prices, annual reports, dividend announcements and macro data from many places, and it is easy to mix Group and Company figures or trust a number without knowing where it came from. The analyzer brings that research into one private place with strict data rules: never invent or silently estimate a value, label everything Verified, Estimated, Unavailable or Not applicable, and keep the source of every figure.",
+    features: [
+      "Companies: every CSE-listed company, with All, Selected and Holdings tabs, card and table views, search, sector filters and sorting.",
+      "Company profiles with tabs for overview, business, up to ten years of financials, dividends, valuation, investor analysis, crisis resilience, outlook, management, awards and sources.",
+      "Live market data from one whole-market request per minute during trading hours (09:30–14:30, Asia/Colombo), a rate-limited manual refresh, and one saved closing price per trading day, with gaps never filled by estimates.",
+      "Dividend intelligence: per-share history, yield, payout and sustainability, a calendar from announcement through XD and payment dates, and gross, withholding tax and net income.",
+      "Annual-report processing that checks assets equal liabilities plus equity, that totals add up and that overlapping years agree, before anything is saved.",
+      "Valuation with ranges and editable assumptions (historical P/E and P/B, Graham Number, DCF, dividend discount model, margin of safety), skipping methods that do not suit a company, such as ordinary DCF for banks.",
+      "Investor analysis against Benjamin Graham's seven defensive tests and the approaches of Warren Buffett and Peter Lynch, plus macro and quantitative views inspired by George Soros and Jim Simons, each criterion marked Pass, Moderate, Not fulfilled, Insufficient data or Not applicable, with reasons.",
+      "Read-only portfolio and transaction history using weighted average cost, realized and unrealized results, scrip dividends, splits and rights issues; money is handled without floating-point errors."
+    ],
+    approach: "A React, TypeScript (strict) and Vite front end with Tailwind CSS, shadcn/ui and Recharts, served alongside one small Node.js + TypeScript server; a single command starts both. All CSE code sits in one server module so it is easy to repair if the unofficial API changes; responses are validated, and on failure the last good data is kept and its age shown. Financial calculations live in a shared module and are derived from stored source data rather than stored themselves. JSON is written to a temporary file and renamed, so a crash cannot corrupt data. Records change only through scripts that validate input, with automated Vitest tests on separate test data.",
+    challenges: [
+      "The CSE API is unofficial, so every endpoint, field and spelling is treated as something to verify, with gentle retries and no attempt to bypass refusals.",
+      "Keeping per-share history comparable across splits and similar events while also preserving the originally reported figures.",
+      "Comparing banks and finance companies fairly: they get their own template, and tests such as current ratio or free cash flow are not applied to them.",
+      "Never calculating a result from missing or meaningless inputs, such as a P/E for a loss-making company, which is shown as Not applicable."
+    ],
+    progress: "The app is in active development and runs only on its owner's computer, so there is no public demo. It is built in stages, from the CSE API test and app shell through companies, portfolio, dividends, annual reports, valuation and investor analysis. Stage-by-stage completion has not been audited for this portfolio. It is not affiliated with the Colombo Stock Exchange and is not investment advice.",
     gallery: []
   },
   "campus-slot": { ...pending, problem: "Organizing campus room bookings. Campus Slot addresses that application area; the particular booking rules and user requirements are not yet supplied.", gallery: gallery("campus-slot", "Campus Slot") },

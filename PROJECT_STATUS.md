@@ -6,6 +6,10 @@ Current work: local retro computer and About loop on `feat/local-retro-computer-
 
 The repository began with only a README at `0779ae1`. The complete user brief is preserved in docs/PROJECT_BRIEF.md. Phase 2 replaces the foundation preview with all nine homepage sections. Core interactions, the expertise sculpture and case-study routes are implemented in Phases 3–5; final cross-site QA remains Phase 6.
 
+## Page redesign (claude/kind-fermi-uqn54a)
+
+Home star bursts now flash. Work, Expertise, Journey, Playground and Beyond are redesigned, and My CSE Intelligent Analyzer is added as a fifth project from its README and specification; see docs/REDESIGN.md. The CSE analyzer role is unconfirmed.
+
 ## After-Work flow (claude/kind-fermi-uqn54a)
 
 Research-based redesign of everything after Work: `/work` → `/build` (How I build) → `/now` → `/contact`. Expertise, Journey, Playground and Beyond move to a "more" menu group, unchanged. See docs/BUILD-AND-NOW.md. Lint, typecheck and build pass. New `tests/build-now.spec.ts` passes. Affected suites pass (foundation, quality including axe on /build and /now, seo, case studies, motion, interface refinements, bubbles/theme), except `work-universe.spec.ts:5` camera travel. That test, plus animation.spec.ts and contact-form.spec.ts, fails identically on the unmodified code (12 pre-existing failures). Sanupa confirmed the Paddock Labs role: AI & ML lead; it now appears in the case study, /build (Analyse stage) and /now, with specific contributions still unlisted. Open content: `now.learning` and `now.openTo` await Sanupa's own words.

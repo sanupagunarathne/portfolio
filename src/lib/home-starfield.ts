@@ -38,10 +38,22 @@ function drawBurst(ctx: CanvasRenderingContext2D, burst: Burst, age: number) {
   ctx.fillStyle = glow;
   ctx.globalAlpha = flash;
   ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
-  ctx.save();
-  ctx.scale(1.6, .026);
-  ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
-  ctx.restore();
+  // Four-point flare: long horizontal and shorter vertical diffraction spikes.
+  for (const [sx, sy, reach] of [[1.6, .026, 1], [.022, 1.05, .9], [.9, .012, 1.4]] as const) {
+    ctx.save();
+    ctx.globalAlpha = flash * reach;
+    ctx.scale(sx * reach, sy);
+    ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+    ctx.restore();
+  }
+  // A thin shockwave ring races outward and thins as the flash fades.
+  const wave = 1 - Math.exp(-age * 4.2);
+  ctx.globalAlpha = Math.max(0, 1 - age / .9) ** 2 * .55;
+  ctx.strokeStyle = "#ffe6c2";
+  ctx.lineWidth = 1.4 * (1 - wave) + .3;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * 1.9 * wave, 0, Math.PI * 2);
+  ctx.stroke();
 
   for (const { angle, reach, life, weight } of sparks) {
     const t = age / life;
@@ -94,11 +106,33 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       }
     }
 
+    // The flash: a quick attack and exponential decay that briefly lights the whole sky.
+    const age = burst ? elapsed - burst.time : 0;
+    const flash = burst ? Math.min(1, age / .05) * Math.exp(-age * 6.5) : 0;
+    const bx = burst ? burst.star.x * width : 0, by = burst ? burst.star.y * height : 0;
+    const reach = Math.max(width, height) * .75;
+    // Expose the flash so the page (the name) can catch the light too.
+    if (flash > .01) home.style.setProperty("--sky-flash", flash.toFixed(3));
+    else home.style.removeProperty("--sky-flash");
+    if (flash > .01) {
+      const lightTheme = document.documentElement.dataset.theme === "light";
+      const wash = ctx.createRadialGradient(bx, by, 0, bx, by, reach);
+      wash.addColorStop(0, "#fff8e8");
+      wash.addColorStop(.12, "#ffd9a8");
+      wash.addColorStop(.45, "#ff9b5a55");
+      wash.addColorStop(1, "#ff7a3a00");
+      // The light theme inverts this canvas, so a wash there would read as a shadow.
+      ctx.globalAlpha = lightTheme ? 0 : flash * .32;
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, width, height);
+    }
     ctx.fillStyle = "#fff7e5";
     for (const star of stars) {
       if (star === burst?.star) continue;
       const x = star.x * width, y = star.y * height;
-      const light = .55 + .38 * Math.sin(star.phase + elapsed * star.speed);
+      // Stars near the explosion catch the light, then settle back.
+      const lit = flash > .01 ? flash * .9 * Math.max(0, 1 - Math.hypot(x - bx, y - by) / reach) : 0;
+      const light = Math.min(1, .55 + .38 * Math.sin(star.phase + elapsed * star.speed) + lit);
       ctx.globalAlpha = light;
       ctx.beginPath();
       ctx.arc(x, y, star.size, 0, Math.PI * 2);
@@ -112,7 +146,6 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
     }
     ctx.globalAlpha = 1;
     if (burst) {
-      const age = elapsed - burst.time;
       ctx.save();
       ctx.translate(burst.star.x * width, burst.star.y * height);
       drawBurst(ctx, burst, age);
@@ -144,6 +177,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
     cancelAnimationFrame(frame);
     previous = 0;
     home.style.removeProperty("--sky-offset");
+    home.style.removeProperty("--sky-flash");
     if (reduced.matches) {
       burst = null;
       nextBurst = elapsed + random(3, 6);
@@ -178,6 +212,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       home.style.removeProperty("--sky-offset");
+      home.style.removeProperty("--sky-flash");
     },
   };
 }

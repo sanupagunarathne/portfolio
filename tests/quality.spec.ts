@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const paths = ["/", "/work", "/build", "/now", "/about", "/expertise", "/journey", "/playground", "/beyond", "/contact", "/projects/paddock-labs", "/projects/eatwhat", "/projects/campus-slot", "/projects/nex-installer"];
+const paths = ["/", "/work", "/build", "/now", "/about", "/expertise", "/journey", "/playground", "/beyond", "/contact", "/projects/paddock-labs", "/projects/eatwhat", "/projects/cse-analyzer", "/projects/campus-slot", "/projects/nex-installer"];
 
 for (const path of paths) {
   test(`WCAG accessibility audit: ${path}`, async ({ page }) => {
@@ -40,19 +40,3 @@ test("unconfigured origin avoids fabricated canonical URLs and indexing", async 
   expect(await (await request.get("/sitemap.xml")).text()).not.toContain("<loc>");
 });
 
-test("floating icons can be paused independently of system preferences", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/expertise");
-  await page.getByRole("button", { name: "Pause floating icons" }).click();
-  await expect(page.getByRole("button", { name: "Resume floating icons" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".technology-cosmos img").first()).toHaveCSS("animation-name", "none");
-});
-
-test("expanded technology and hovered actions retain accessible semantics and contrast", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/expertise");
-  await page.locator(".technology-group").getByRole("button", { name: "Java", exact: true }).click();
-  await page.getByRole("button", { name: "All", exact:true }).hover();
-  const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-  expect(audit.violations).toEqual([]);
-});

@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { buildSystems } from "@/data/build";
 import { BuildTrace } from "./build-trace";
 
-const evidenceLabel = { proposal: "Proposed design", readme: "Documented in README", implemented: "Running on this site" } as const;
+const evidenceLabel = { proposal: "Proposed design", readme: "Documented in README", spec: "Specified design", implemented: "Running on this site" } as const;
 
 function toolIndex() {
   const index = new Map<string, { system: string; slug: string; stage: string }[]>();

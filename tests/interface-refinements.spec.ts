@@ -42,13 +42,3 @@ test("contact API rejects invalid input and reports missing delivery configurati
   expect(valid.status()).toBe(503);
 });
 
-test("technology constellation supports libraries and reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/expertise");
-  await page.getByRole("group", { name: "Technology category" }).getByRole("button", { name: "Libraries", exact: true }).click();
-  const three = page.locator(".technology-group").getByRole("button", { name: "Three.js", exact: true });
-  await expect(three).toBeVisible();
-  await expect(three.locator("..")).toHaveCSS("animation-name", "none");
-  await three.click();
-  await expect(page.getByRole("region", { name: "Technology details" }).getByRole("heading", { name: "Three.js", exact: true })).toBeVisible();
-});
