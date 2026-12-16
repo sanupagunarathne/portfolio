@@ -97,8 +97,8 @@ export function CinematicWork() {
       {capable && !simplified && <div className="journey-renderer"><SceneBoundary onError={fail}><Scene state={state} onLost={fail} onSelect={openProject} /></SceneBoundary></div>}
       <header className="journey-entrance"><h2 id="work-title">A few ideas.<br />Their own universe.</h2><p>A collection of things I&apos;m building. Follow your curiosity.</p><button className="button primary" onClick={() => go(projectProgress(0))}>Enter my workspace <ArrowDown size={16} aria-hidden="true" /></button></header>
       <div className="journey-projects">{projects.map((project,index) => <article key={project.slug} className="journey-project" aria-labelledby={`${project.slug}-title`}><span className={`static-world world-${index}`} aria-hidden="true" /><h3 id={`${project.slug}-title`}>{project.title}</h3><p className="journey-stack">{project.technologies.slice(0,3).join(" · ")}</p><Link className="text-link" href={`/projects/${project.slug}`} onClick={event => { if (!capable || simplified || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || launch.current) return; event.preventDefault(); openProject(index); }}>Explore {project.title} <ArrowUpRight size={16} aria-hidden="true" /></Link></article>)}</div>
-      <div className="journey-controls"><Link href="/about" className="text-link">About <ArrowDown size={14} aria-hidden="true" /></Link></div>
-      <div className="journey-exit"><span>Beyond the work.</span><Link className="text-link" href="/about">About →</Link></div>
+      <div className="journey-controls"><Link href="/build" className="text-link">How I build <ArrowDown size={14} aria-hidden="true" /></Link></div>
+      <div className="journey-exit"><span>Behind the work.</span><Link className="text-link" href="/build">How I build →</Link></div>
     </div>
   </section>;
 }

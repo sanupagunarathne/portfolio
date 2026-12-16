@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const paths = ["/", "/work", "/about", "/expertise", "/journey", "/playground", "/beyond", "/contact", "/projects/paddock-labs", "/projects/eatwhat", "/projects/campus-slot", "/projects/nex-installer"];
+const paths = ["/", "/work", "/build", "/now", "/about", "/expertise", "/journey", "/playground", "/beyond", "/contact", "/projects/paddock-labs", "/projects/eatwhat", "/projects/campus-slot", "/projects/nex-installer"];
 
 for (const path of paths) {
   test(`WCAG accessibility audit: ${path}`, async ({ page }) => {

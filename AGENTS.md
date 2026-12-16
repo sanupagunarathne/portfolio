@@ -148,3 +148,7 @@ Home bird is now adapted from the user's Compute Birds example: three-triangle g
 ## Multilingual name and concept review — latest direction
 
 Larger Home flock surrounds the name. Keep English for seven seconds, then reuse typing/hold/fade rhythm across seven scripts; preserve English accessible identity and intact shaping for non-Latin text. Transliterations are editable owner-review drafts; fonts are local subset Noto with licenses. About crown must stay unscaled and unclipped. `/concepts` and standalone concept-board.html are review previews: eight Expertise directions and thirty proposed Playground experiments, clearly marked as schematic concepts rather than finished features. Do not replace actual Expertise/Playground until the user chooses a direction.
+
+## After-Work flow — latest direction
+
+After research, the post-Work journey is `/work` → `/build` → `/now` → `/contact`; see docs/BUILD-AND-NOW.md. `/build` traces Paddock Labs, EatWhat and this portfolio stage by stage, with tools in context, one sourced decision per stage and an evidence label (proposed, README-documented or implemented). Never turn it into proficiency claims or add unsourced reasons. `/now` follows the now-page convention. Keep `edited` current, and keep `learning`/`openTo` hidden until the user supplies them. Expertise, Journey, Playground and Beyond remain as routes in a secondary menu group.
