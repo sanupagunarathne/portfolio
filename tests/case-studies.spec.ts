@@ -15,7 +15,7 @@ for (const [index, project] of projects.entries()) {
     }
     await expect(page.locator(".case-gallery figure")).toHaveCount(caseStudies[project.slug].gallery.length);
     await expect(page.locator(".case-gallery .gallery-opener")).toHaveCount(0);
-    await expect(page.locator("#role")).toContainText(project.slug === "paddock-labs" ? "AI & ML lead" : "To be documented");
+    await expect(page.locator("#role")).toContainText(project.slug === "paddock-labs" ? "AI & ML lead" : project.slug === "cse-analyzer" ? "Sole developer" : "To be documented");
     await expect(page.locator("#progress")).toContainText(project.slug === "paddock-labs" ? "not measured results" : project.slug === "eatwhat" ? "catalogue remains illustrative" : project.slug === "cse-analyzer" ? "not investment advice" : "No completion, deployment or measured outcomes are claimed");
     await expect(page.getByRole("link", { name: "Live demo", exact: false })).toHaveCount(0);
     const next = projects[(index + 1) % projects.length];

@@ -86,8 +86,8 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "cse-analyzer": {
     sourceKind: "spec",
-    source: "Source: the project's README and written specification. Features below are what the specification requires; this portfolio has not audited the running app. The repository is private because it holds personal investment records, none of which are reproduced here.",
-    role: null,
+    source: "Source: the project's README and written specification. Features below are what the specification requires; this portfolio has not audited the running app. The repository is private because it holds personal investment records, none of which are reproduced here. Sanupa's role as sole developer is confirmed by Sanupa.",
+    role: "Sole developer (confirmed by Sanupa). The details above describe the specified design rather than an audit of the running app.",
     flow: [
       {label:"01 / FETCH",title:"One local gateway",description:"A Node.js module makes the only requests to the CSE's unofficial API, refreshing last traded prices once a minute while the market is open."},
       {label:"02 / VERIFY",title:"Sourced, validated data",description:"Zod validates every response and JSON file; report figures keep their file, page, period, unit and Group/Company basis."},

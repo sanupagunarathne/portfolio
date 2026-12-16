@@ -8,7 +8,7 @@ The repository began with only a README at `0779ae1`. The complete user brief is
 
 ## Page redesign (claude/kind-fermi-uqn54a)
 
-Home star bursts now flash. Work, Expertise, Journey, Playground and Beyond are redesigned, and My CSE Intelligent Analyzer is added as a fifth project from its README and specification; see docs/REDESIGN.md. The CSE analyzer role is unconfirmed.
+Home star bursts now flash. Work, Expertise, Journey, Playground and Beyond are redesigned, and My CSE Intelligent Analyzer is added as a fifth project from its README and specification; see docs/REDESIGN.md. Sanupa is the CSE analyzer's sole developer (confirmed by the user).
 
 ## After-Work flow (claude/kind-fermi-uqn54a)
 

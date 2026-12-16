@@ -36,7 +36,7 @@ export const buildSystems: BuildSystem[] = [
   {
     slug: "cse-analyzer", title: "My CSE Intelligent Analyzer", caseStudy: "/projects/cse-analyzer", evidenceKind: "spec",
     question: "How do you research a stock market without ever trusting a number you can't trace?",
-    evidence: "Architecture from the project's README and specification. Runs only on its owner's computer; not audited here.",
+    evidence: "Architecture from the project's README and specification. Runs only on its owner's computer; not audited here. My role: sole developer.",
     stages: [
       { id: "fetch", name: "Fetch", does: "One local server module is the only code that talks to the CSE's unofficial API.", tools: ["Node.js", "TypeScript"], decision: "One whole-market request a minute while the market is open, and a rate-limited manual refresh." },
       { id: "validate", name: "Validate", does: "Every API response and every data file is checked against a schema.", tools: ["Zod"], decision: "If a response changes shape, keep the last good data, show its age and warn." },
