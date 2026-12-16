@@ -17,6 +17,7 @@
 .build-evidence { padding: .15rem .55rem; border-radius: 999px; border: 1px solid currentColor; letter-spacing: .04em; }
 .evidence-proposal { color: var(--color-stone); }
 .evidence-readme { color: var(--color-stone); border-style: dashed; }
+.evidence-spec { color: var(--color-stone); border-style: dotted; }
 .evidence-implemented { color: var(--accent-text); }
 
 .build-trace-wrap { position: relative; --signal-y: 28px; }

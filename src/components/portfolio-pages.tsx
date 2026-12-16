@@ -1,13 +1,11 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { personal } from "@/data/personal";
-import { interests } from "@/data/interests";
-import { PhraseHeading, SectionHeading } from "@/components/section-heading";
-import { Playground } from "@/components/playground";
-import { Expertise } from "@/components/expertise";
-import { Journey } from "@/components/journey";
-import { InterestGallery } from "@/components/interest-gallery";
-import { RetroComputer } from "@/components/retro-computer";
+import { PhraseHeading } from "@/components/section-heading";
+import { PlaygroundLab } from "@/components/playground-lab";
+import { StackGraph } from "@/components/stack-graph";
+import { JourneyLine } from "@/components/journey-line";
+import { BeyondChapters } from "@/components/beyond-chapters";
 import { SocialIcon } from "@/components/social-icon";
 import { ContactForm } from "@/components/contact-form";
 import { PortraitOrbit } from "@/components/portrait-orbit";
@@ -18,33 +16,31 @@ export function AboutContent() { return <section id="about" className="about-edi
  </section>; }
 
 export function ExpertiseContent() { return (
-        <section id="expertise" className="portfolio-section expertise-section" tabIndex={-1} aria-labelledby="expertise-title">
-          <div className="page-width"><SectionHeading number="03" label="EXPERTISE" title="Tools I use to bring ideas to life." id="expertise-title" />
-            <div className="expertise-intro"><RetroComputer /><div><p className="lead">Different tools. One curious mindset.</p><p>A collection of languages, frameworks and tools connected to my projects and studies. Individual learning statuses are still being confirmed.</p></div></div>
-            <Expertise />
-          </div>
-        </section>
+  <section id="expertise" className="redesign-page page-width" tabIndex={-1} aria-labelledby="expertise-title">
+    <header className="redesign-intro"><p className="eyebrow">EXPERTISE / STACK MAP</p><h2 id="expertise-title">Every tool,<br />wired to its work.</h2><p>Each line connects a technology to a project that uses it. Hover or choose a technology to trace it; hover a project to see its stack. No ratings: where a tool has no line yet, that is shown too.</p></header>
+    <StackGraph />
+  </section>
 ); }
 
 export function JourneyContent() { return (
-        <section id="journey" className="portfolio-section page-width" tabIndex={-1} aria-labelledby="journey-title">
-          <SectionHeading number="04" label="JOURNEY" title="Every experience shapes what comes next." id="journey-title" />
-          <Journey />
-        </section>
+  <section id="journey" className="redesign-page page-width" tabIndex={-1} aria-labelledby="journey-title">
+    <header className="redesign-intro"><p className="eyebrow">JOURNEY / LINE MAP</p><h2 id="journey-title">Every stop<br />shaped the next.</h2><p>Choose a stop, or use the arrow keys, to ride the line. Stops are shown in order; dates are added only when confirmed.</p></header>
+    <JourneyLine />
+  </section>
 ); }
 
 export function PlaygroundContent() { return (
-        <section id="playground" className="portfolio-section page-width" tabIndex={-1} aria-labelledby="playground-title">
-          <SectionHeading number="05" label="PLAYGROUND" title="Small experiments. Big curiosity." id="playground-title" />
-          <p className="section-intro">A little room to try something, change something, and see what happens.</p><Playground />
-        </section>
+  <section id="playground" className="redesign-page page-width" tabIndex={-1} aria-labelledby="playground-title">
+    <header className="redesign-intro"><p className="eyebrow">PLAYGROUND / THE LAB</p><h2 id="playground-title">Four working<br />simulations.</h2><p>Real algorithms you can touch: signal processing, vehicle dynamics, physics and emergent patterns, each written from scratch on a canvas. Only the chosen experiment runs, and it pauses when it is off screen.</p></header>
+    <PlaygroundLab />
+  </section>
 ); }
 
 export function BeyondContent() { return (
-        <section id="beyond" className="portfolio-section page-width" tabIndex={-1} aria-labelledby="beyond-title">
-          <SectionHeading number="06" label="BEYOND THE SCREEN" title="There's more to me than code." id="beyond-title" />
-          <InterestGallery items={interests} />
-        </section>
+  <section id="beyond" className="redesign-page page-width" tabIndex={-1} aria-labelledby="beyond-title">
+    <header className="redesign-intro"><p className="eyebrow">BEYOND THE SCREEN</p><h2 id="beyond-title">Four ways<br />I notice things.</h2><p>Photography, riding, tennis and design shape how I look at interfaces. Each one has a small toy built in code; my own photos will join them when they are added.</p></header>
+    <BeyondChapters />
+  </section>
 ); }
 
 export function ContactContent() { return (

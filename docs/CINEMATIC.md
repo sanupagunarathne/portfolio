@@ -1,3 +1,5 @@
+> Superseded (December 2026): the planetary Work universe was replaced by an editorial project index. See docs/REDESIGN.md. Kept for history.
+
 > Structure update: the later minimal-Home request moves this experience to `/work` and the portrait/orbits to `/about`. The old homepage coupling and `/work` redirect described below are historical. See [current route map](PAGE-STRUCTURE.md); camera/rendering details remain relevant within Work.
 
 # Continuous portfolio journey

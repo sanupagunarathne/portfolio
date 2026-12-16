@@ -13,7 +13,7 @@ The user asked for research-based direction for everything after the Work univer
 
 ## /build — How I build
 
-`src/data/build.ts` holds three systems (Paddock Labs, EatWhat and this portfolio). Each has five stages listing what happens, the tools used and one documented decision. Every system carries an evidence label: *Proposed design* (the SDGP proposal), *Documented in README* or *Running on this site*. Decisions paraphrase those sources; no reasons, results or individual roles are added. The tool index is derived from the stages, so it never shows a rating.
+`src/data/build.ts` holds four systems (Paddock Labs, EatWhat, My CSE Intelligent Analyzer and this portfolio). Each has five stages listing what happens, the tools used and one documented decision. Every system carries an evidence label: *Proposed design* (the SDGP proposal), *Documented in README*, *Specified design* (the CSE analyzer specification) or *Running on this site*. Decisions paraphrase those sources; no reasons, results or individual roles are added. The tool index is derived from the stages, so it never shows a rating.
 
 `BuildTrace` is a small client component. It marks the stage nearest the viewport centre and moves a crimson ring along the line. It listens passively to native scroll (no scroll hijacking). Without JavaScript all stages are plain and readable. With reduced motion the ring jumps instead of gliding.
 

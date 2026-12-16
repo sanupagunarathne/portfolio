@@ -10,13 +10,13 @@ for (const [index, project] of projects.entries()) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(project.title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", project.summary);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", `${project.title} — Sanupa Gunarathne`);
-    for (const title of ["Overview", "The problem", "My role", ...(project.slug === "paddock-labs" ? ["Proposed features", "Proposed technology stack"] : project.slug === "eatwhat" ? ["Documented features", "Documented technology stack"] : ["Main features", "Technology stack"]), "Development approach", "Challenges", "Results & progress", ...(caseStudies[project.slug].gallery.length ? ["Image gallery"] : [])]) {
+    for (const title of ["Overview", "The problem", "My role", ...(project.slug === "paddock-labs" ? ["Proposed features", "Proposed technology stack"] : project.slug === "eatwhat" ? ["Documented features", "Documented technology stack"] : project.slug === "cse-analyzer" ? ["Specified features", "Specified technology stack"] : ["Main features", "Technology stack"]), "Development approach", "Challenges", "Results & progress", ...(caseStudies[project.slug].gallery.length ? ["Image gallery"] : [])]) {
       await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     }
     await expect(page.locator(".case-gallery figure")).toHaveCount(caseStudies[project.slug].gallery.length);
     await expect(page.locator(".case-gallery .gallery-opener")).toHaveCount(0);
     await expect(page.locator("#role")).toContainText(project.slug === "paddock-labs" ? "AI & ML lead" : "To be documented");
-    await expect(page.locator("#progress")).toContainText(project.slug === "paddock-labs" ? "not measured results" : project.slug === "eatwhat" ? "catalogue remains illustrative" : "No completion, deployment or measured outcomes are claimed");
+    await expect(page.locator("#progress")).toContainText(project.slug === "paddock-labs" ? "not measured results" : project.slug === "eatwhat" ? "catalogue remains illustrative" : project.slug === "cse-analyzer" ? "not investment advice" : "No completion, deployment or measured outcomes are claimed");
     await expect(page.getByRole("link", { name: "Live demo", exact: false })).toHaveCount(0);
     const next = projects[(index + 1) % projects.length];
     const nextLink = page.getByRole("navigation", { name: "Next project", exact: true }).getByRole("link", { name: new RegExp(next.title) });
@@ -30,7 +30,7 @@ for (const [index, project] of projects.entries()) {
 test("workspace doorway reaches case studies and shared navigation returns home", async ({ page }) => {
   await page.goto("/work");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("link", { name: "Explore EatWhat", exact: true }).click();
+  await page.locator("#work-eatwhat .work-link").click();
   await expect(page).toHaveURL(/\/projects\/eatwhat$/);
   await page.getByRole("link", { name: "Back to Work", exact: true }).click();
   await page.getByRole("button", { name: "Open menu" }).click();

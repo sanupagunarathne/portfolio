@@ -4,7 +4,7 @@
 
 export type BuildStage = { id: string; name: string; does: string; tools: string[]; decision: string; mine?: string };
 export type BuildSystem = {
-  slug: string; title: string; question: string; evidence: string; evidenceKind: "proposal" | "readme" | "implemented";
+  slug: string; title: string; question: string; evidence: string; evidenceKind: "proposal" | "readme" | "spec" | "implemented";
   caseStudy: string | null; stages: BuildStage[];
 };
 
@@ -34,14 +34,26 @@ export const buildSystems: BuildSystem[] = [
     ],
   },
   {
+    slug: "cse-analyzer", title: "My CSE Intelligent Analyzer", caseStudy: "/projects/cse-analyzer", evidenceKind: "spec",
+    question: "How do you research a stock market without ever trusting a number you can't trace?",
+    evidence: "Architecture from the project's README and specification. Runs only on its owner's computer; not audited here.",
+    stages: [
+      { id: "fetch", name: "Fetch", does: "One local server module is the only code that talks to the CSE's unofficial API.", tools: ["Node.js", "TypeScript"], decision: "One whole-market request a minute while the market is open, and a rate-limited manual refresh." },
+      { id: "validate", name: "Validate", does: "Every API response and every data file is checked against a schema.", tools: ["Zod"], decision: "If a response changes shape, keep the last good data, show its age and warn." },
+      { id: "store", name: "Store", does: "Company research, daily closing prices and records are plain JSON files on the owner's machine.", tools: ["JSON files", "Node.js fs"], decision: "Write to a temporary file and rename it, so a crash can never leave a half-written file." },
+      { id: "calculate", name: "Calculate", does: "Ratios, valuations and investor checklists are derived from sourced figures in one shared module.", tools: ["TypeScript", "Vitest"], decision: "Never calculate from missing or meaningless inputs: a P/E for a loss is Not applicable." },
+      { id: "present", name: "Present", does: "A dark, desktop-first research interface with charts and company profiles.", tools: ["React", "Vite", "Tailwind CSS", "Recharts"], decision: "Every value is labelled Verified, Estimated, Unavailable or Not applicable." },
+    ],
+  },
+  {
     slug: "portfolio", title: "This portfolio", caseStudy: null, evidenceKind: "implemented",
-    question: "How can a site feel cinematic and still work for everyone?",
+    question: "How can a site feel alive and still work for everyone?",
     evidence: "Implemented in this site's own code. Verified by the build and automated tests, not by real-device lab testing.",
     stages: [
       { id: "render", name: "Render", does: "Pages are server-rendered, so content and navigation are readable before JavaScript loads.", tools: ["Next.js", "React", "TypeScript"], decision: "Interactive pieces are small client components; everything else stays on the server." },
       { id: "style", name: "Style", does: "One token set drives the light and dark themes, glass surfaces and the crimson accent.", tools: ["Tailwind CSS", "CSS"], decision: "Glass surfaces fall back to opaque ones when transparency is reduced." },
       { id: "motion", name: "Motion", does: "Typing captions, reveals and page fades.", tools: ["Motion", "CSS"], decision: "Reduced-motion preferences turn animation off rather than shortening it." },
-      { id: "3d", name: "3D", does: "The Work universe and the Expertise computer are lazy-loaded WebGL scenes.", tools: ["Three.js", "React Three Fiber"], decision: "Pixel ratio is capped, rendering pauses offscreen and in background tabs, and a static fallback replaces WebGL when it is missing." },
+      { id: "simulate", name: "Simulate", does: "The Playground runs hand-written canvas simulations: a Fourier transform, a speed-profile model, Verlet cloth and reaction–diffusion.", tools: ["Canvas 2D", "TypeScript"], decision: "Only the chosen experiment loads; it caps pixel ratio, pauses off screen and in background tabs, and starts paused for reduced motion." },
       { id: "verify", name: "Verify", does: "Browser tests cover routes, layout overflow, keyboard use, motion and accessibility scans.", tools: ["Playwright", "axe-core", "ESLint"], decision: "Automated checks are reported as automated: they are not a substitute for real-device testing." },
     ],
   },
