@@ -4,7 +4,7 @@ test("reduced motion keeps content available and glass has an opaque fallback", 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/work");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator(".work-row")).toHaveCount(5);
+  await expect(page.locator(".work-row")).toHaveCount(7);
   await expect(page.locator(".site-header")).toHaveCSS("backdrop-filter", "blur(20px)");
   // Simulate a browser without backdrop-filter support by removing the @supports rule.
   await page.evaluate(() => {

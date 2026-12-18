@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { accentFor } from "@/lib/project-accents";
 import type { Project } from "@/data/projects";
 
 export type WorkRow = Project & { role: string | null; evidence: string };
@@ -49,8 +50,8 @@ export function WorkIndex({ rows }: { rows: WorkRow[] }) {
 
   const current = rows.find(row => row.slug === active);
   return <>
-    <ol ref={list} className="work-list" onPointerLeave={() => setActive(null)}>
-      {rows.map(row => <li key={row.slug} id={`work-${row.slug}`} className="work-row" data-active={active === row.slug || undefined}>
+    <ol ref={list} className="work-list" data-stagger onPointerLeave={() => setActive(null)}>
+      {rows.map(row => <li key={row.slug} id={`work-${row.slug}`} className="work-row spot" style={{ "--pj": accentFor(row.slug) } as CSSProperties} data-active={active === row.slug || undefined}>
         <Link href={`/projects/${row.slug}`} className="work-link" onPointerEnter={() => setActive(row.slug)} onFocus={() => setActive(row.slug)} onBlur={() => setActive(null)}>
           <span className="work-category">{row.category}</span>
           <span className="work-title">{row.title}<ArrowUpRight aria-hidden="true" /></span>
@@ -65,7 +66,7 @@ export function WorkIndex({ rows }: { rows: WorkRow[] }) {
         <div className="work-inline-cover"><WorkCover project={row} sizes="(max-width: 900px) 92vw, 1px" /></div>
       </li>)}
     </ol>
-    <div ref={preview} className="work-preview" data-visible={current ? "true" : undefined} aria-hidden="true">
+    <div ref={preview} className="work-preview" style={{ "--pj": accentFor(current?.slug ?? "") } as CSSProperties} data-visible={current ? "true" : undefined} aria-hidden="true">
       {rows.map(row => <div key={row.slug} className="work-preview-frame" data-shown={row.slug === active || undefined}><WorkCover project={row} sizes="420px" /></div>)}
     </div>
   </>;

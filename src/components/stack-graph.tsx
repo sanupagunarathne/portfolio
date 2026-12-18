@@ -1,12 +1,14 @@
 "use client";
 
+import { accentFor } from "@/lib/project-accents";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { skills, skillCategories, type Skill } from "@/data/skills";
 import { projects } from "@/data/projects";
 
-const shortTitles: Record<string, string> = { "cse-analyzer": "CSE Analyzer" };
+const shortTitles: Record<string, string> = { "cse-analyzer": "CSE Analyzer", "fuel-fleet": "Fuel Fleet", "follow-checker": "Follow Checker", "nex-installer": "NEX" };
 const hubs = [...projects.map(project => ({ slug: project.slug, title: project.title, label: shortTitles[project.slug] ?? project.title, href: `/projects/${project.slug}` })), { slug: "portfolio", title: "This portfolio", label: "This portfolio", href: "/build#portfolio" }];
 const C = 500, HUB_R = 190, TECH_R = 400;
 
@@ -51,10 +53,10 @@ export function StackGraph() {
           const a = techPoints.get(item.name)!, b = hubPoints.get(slug);
           if (!b) return null;
           const on = isLit(item) && (!litHub || slug === litHub);
-          return <path key={`${item.name}-${slug}`} d={`M${a.x} ${a.y} Q${C + (a.x - C) * .35 + (b.x - C) * .3} ${C + (a.y - C) * .35 + (b.y - C) * .3} ${b.x} ${b.y}`} className="stack-edge" data-on={on || undefined} data-dim={!visible(item) || undefined} />;
+          return <path key={`${item.name}-${slug}`} d={`M${a.x} ${a.y} Q${C + (a.x - C) * .35 + (b.x - C) * .3} ${C + (a.y - C) * .35 + (b.y - C) * .3} ${b.x} ${b.y}`} className="stack-edge" style={{ "--pj": accentFor(slug) } as CSSProperties} data-on={on || undefined} data-dim={!visible(item) || undefined} />;
         }))}
         {hubs.map(hub => { const p = hubPoints.get(hub.slug)!; const on = linkedHubs.has(hub.slug);
-          return <g key={hub.slug} className="stack-hub" data-on={on || undefined} transform={`translate(${p.x} ${p.y})`} onPointerEnter={() => setHubFocus(hub.slug)} onPointerLeave={() => setHubFocus(null)}>
+          return <g key={hub.slug} className="stack-hub" style={{ "--pj": accentFor(hub.slug) } as CSSProperties} data-on={on || undefined} transform={`translate(${p.x} ${p.y})`} onPointerEnter={() => setHubFocus(hub.slug)} onPointerLeave={() => setHubFocus(null)}>
             <circle r={on ? 13 : 9} /><text y={-22} textAnchor="middle">{hub.label}</text>
           </g>; })}
         {skills.map(item => { const p = techPoints.get(item.name)!; const right = Math.cos(p.angle) >= 0; const on = isLit(item);

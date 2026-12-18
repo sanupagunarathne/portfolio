@@ -22,6 +22,18 @@ export const buildSystems: BuildSystem[] = [
     ],
   },
   {
+    slug: "fuel-fleet", title: "Fuel Fleet Management System", caseStudy: "/projects/fuel-fleet", evidenceKind: "readme",
+    question: "How does a fleet owner know what each bowser really earned this month?",
+    evidence: "Architecture from the public repository's README and design documents; verified in development there, not re-run here. Individual role not stated.",
+    stages: [
+      { id: "sign-in", name: "Sign in", does: "A privately provisioned owner signs in, with no public sign-up.", tools: ["Supabase Auth", "TOTP MFA"], decision: "The API requires a verified second factor and an enabled profile before any business data is returned." },
+      { id: "record", name: "Record", does: "Trips, crew, expenses, advances and salary payments are entered against one vehicle.", tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query"], decision: "Duplicate trip references and retried submissions are caught with idempotency keys." },
+      { id: "calculate", name: "Calculate", does: "Revenue and crew pay follow the loaded one-way distance and the rates for the month the trip was driven.", tools: ["Zod", "Shared contracts"], decision: "Money is stored as integer cents with exact arithmetic, and confirmed trips keep a snapshot of the crew and rates applied." },
+      { id: "store", name: "Store", does: "An Express API writes to PostgreSQL through Drizzle and versioned migrations.", tools: ["Express", "Drizzle", "PostgreSQL"], decision: "Financial changes run in transactions with version checks, so a stale edit returns a conflict instead of overwriting." },
+      { id: "report", name: "Report", does: "The dashboard and PDF/Excel reports read from one shared service.", tools: ["Recharts", "PDFKit", "ExcelJS"], decision: "Using the same read service for the screen and the exports keeps their totals reconciled." },
+    ],
+  },
+  {
     slug: "eatwhat", title: "EatWhat", caseStudy: "/projects/eatwhat", evidenceKind: "readme",
     question: "How does a group pick one meal without one person deciding for everyone?",
     evidence: "Architecture as described by the project README; not independently re-verified here. Individual role not specified.",

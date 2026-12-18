@@ -114,6 +114,65 @@ export const caseStudies: Record<string, CaseStudy> = {
     progress: "The app is in active development and runs only on its owner's computer, so there is no public demo. It is built in stages, from the CSE API test and app shell through companies, portfolio, dividends, annual reports, valuation and investor analysis. Stage-by-stage completion has not been audited for this portfolio. It is not affiliated with the Colombo Stock Exchange and is not investment advice.",
     gallery: []
   },
+  "fuel-fleet": {
+    sourceKind: "readme",
+    source: "Source: the public fuel-feet repository's README, requirements, architecture, financial-rules and implementation-checklist documents. Features below are as those documents describe them; this portfolio has not audited the running app. The client's rates and business figures are not reproduced, and the screenshot's figures are blurred. Individual role is not stated in the repository.",
+    role: null,
+    flow: [
+      {label:"01 / RECORD",title:"Trips, crew and costs",description:"Each completed trip, expense, advance and salary payment is entered against one vehicle and its actual crew."},
+      {label:"02 / CALCULATE",title:"Exact money rules",description:"Revenue and crew pay follow the loaded one-way distance with rates effective for the trip's month, stored as integer cents."},
+      {label:"03 / REPORT",title:"Month-end clarity",description:"One read service feeds the dashboard and the PDF/XLSX reports, so totals reconcile with stored records."}
+    ],
+    problem: "A fuel transportation business that carries IOC-owned fuel needs to know what each bowser actually earns: trip-sheet revenue, what each driver and conductor is owed and has been paid, which repairs and highway tolls hit which vehicle, and the month's operating profit. Spreadsheets make historical rates, crew changes and corrections easy to get wrong.",
+    features: [
+      "Vehicles with registration, status, regular crew and their full trip, expense and financial history; inactive vehicles keep every record.",
+      "Employees with driver and conductor roles, effective-dated vehicle assignments, substitutes on the trip form, and pay history that survives crew replacements.",
+      "Trip sheets with drafts, confirmation, correction and voiding with history, earnings previews, and protection against duplicate references and retried submissions.",
+      "Salaries with partial payments, dated advances, balances carried into the next month and employee statements.",
+      "Expenses for maintenance, repairs and highway bills tied to exactly one vehicle, optionally to a trip, with private receipt attachments.",
+      "A dashboard for the current Colombo month with revenue, operating profit, crew earnings and vehicle expenses, plus vehicle profitability and charts behind a disclosure.",
+      "Reports for vehicle profit, fleet performance, employee earnings and payments, downloadable as PDF or Excel, with an administrator audit trail."
+    ],
+    approach: "An npm-workspaces monorepo: a React, TypeScript, Vite and Tailwind web app with React Router, TanStack Query and Recharts; an Express API with Drizzle and versioned PostgreSQL migrations; and a shared package of Zod contracts. Supabase provides private sign-in with TOTP multi-factor authentication and private document storage. Money is stored as integer cents with exact arithmetic, trips keep snapshots of the crew and rates actually applied, and financial changes run in transactions with version checks and idempotency keys. Drizzle was chosen after the cloud environment blocked the native Prisma schema engine.",
+    challenges: [
+      "Applying rate changes from the start of a month while trips entered later still use the rates for the month they were driven.",
+      "Keeping historical crew, rates and calculations intact when people leave, substitutes drive, or a confirmed trip is corrected.",
+      "Allocating partial payments and advances to the right earnings month and carrying excess advances forward.",
+      "Making uploads to private storage and database records converge, even when an upload is retried or fails halfway.",
+      "Several financial policies, such as rounding and payment allocation, are recorded as open owner decisions rather than assumed."
+    ],
+    progress: "The repository's checklist marks foundation, interface, authentication, database, business workflows, dashboard and exports, and hardening as complete or verified in development. Hosted deployment is prepared for review: owner approval, confirmed pricing and policies, provider provisioning and staging validation are still pending, so there is no public site.",
+    gallery: []
+  },
+  "follow-checker": {
+    sourceKind: "readme",
+    source: "Source: the public instagram-follow-checker repository's README and extension manifest. Features below are as the README describes them; this portfolio has not audited the running app. Individual role is not stated in the repository.",
+    role: null,
+    flow: [
+      {label:"01 / IMPORT",title:"Your own export",description:"Select the followers and following JSON files from Instagram's export; both lists are detected automatically."},
+      {label:"02 / VALIDATE",title:"Strict parsing",description:"Known schemas only, normalized usernames, deduplication and all-or-nothing imports with clear warnings."},
+      {label:"03 / COMPARE",title:"Sets, not guesses",description:"Not following back, not followed back and mutuals, with search, sorting and CSV export."}
+    ],
+    problem: "People want to know who doesn't follow them back, but most tools ask for an Instagram login or upload personal data to someone else's server. This app answers the question from the person's own data export, entirely inside their browser, and is honest that a single export cannot show who unfollowed.",
+    features: [
+      "One upload area that accepts split followers files, the following file or a single combined file, and detects each list automatically.",
+      "A parser that recognizes specific relationship schemas only, rejects unknown records, reports skipped and invalid entries, and never extracts usernames from URLs.",
+      "Usernames trimmed, stripped of a leading @, compared case-insensitively and deduplicated within and across files.",
+      "Results for Not following me back, I do not follow back and Mutual follows, with search, A–Z sorting, 50-row pages and safe profile links.",
+      "CSV export of every matching account with spreadsheet-formula protection.",
+      "A fictional demo dataset, a Clear all data action, and no backend, database, storage, login or Instagram API.",
+      "A Manifest V3 Chrome and Edge extension that opens the same app in a tab, requests no permissions and blocks network connections through its content security policy."
+    ],
+    approach: "A React 19 and Vite app with plain CSS. Parsing, comparison, file reading and CSV generation live in pure JavaScript modules separate from React so they can be unit-tested without a browser. A Map deduplicates accounts and Sets make the three comparisons fast. Request version numbers in a ref stop a slow file read from restoring cleared data. Vitest covers schemas, limits and CSV security; Playwright covers the import, compare, filter, export and clear workflow on desktop and mobile, and checks that no external requests are made.",
+    challenges: [
+      "Supporting Instagram's changing export formats without guessing: unsupported files raise an error instead of producing a misleading result.",
+      "Rejecting a whole selection if any split file fails, because a partial import would make the comparison wrong.",
+      "Keeping imported data in memory only and making Clear reliable even while a file is still being read.",
+      "Native extension installation could not be tested in the cloud browser, which blocks extensions; the README leaves it to be verified locally."
+    ],
+    progress: "The README documents the web app, unit and browser tests, and a GitHub Actions workflow that builds the extension ZIP. No store listing has been published, Firefox, Safari and mobile are not supported, and native Chrome/Edge installation remains to be verified locally. There is no public website link.",
+    gallery: []
+  },
   "campus-slot": { ...pending, problem: "Organizing campus room bookings. Campus Slot addresses that application area; the particular booking rules and user requirements are not yet supplied.", gallery: gallery("campus-slot", "Campus Slot") },
   "nex-installer": { ...pending, problem: "Setting up software and fonts on Windows without relying on an online installation workflow. NEX Installer explores this as an offline installer concept.", gallery: gallery("nex-installer", "NEX Installer") },
 };

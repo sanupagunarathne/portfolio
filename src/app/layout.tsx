@@ -11,6 +11,8 @@ import "./project-sites.css";
 import "./page-structure.css";
 import "./build-now.css";
 import "./pages-redesign.css";
+import "./project-page.css";
+import "./colour-motion.css";
 import { ViewportMotion } from "@/components/viewport-motion";
 import { Footer } from "@/components/footer";
 import { InterfaceSoundProvider } from "@/components/interface-sounds";
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navigation />
         <ViewportMotion />
+        <div className="scroll-progress" aria-hidden="true" />
         <PageFade>{children}</PageFade>
         <Footer />
       </InterfaceSoundProvider></body>

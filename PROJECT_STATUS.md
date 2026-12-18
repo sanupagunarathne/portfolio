@@ -6,6 +6,10 @@ Current work: local retro computer and About loop on `feat/local-retro-computer-
 
 The repository began with only a README at `0779ae1`. The complete user brief is preserved in docs/PROJECT_BRIEF.md. Phase 2 replaces the foundation preview with all nine homepage sections. Core interactions, the expertise sculpture and case-study routes are implemented in Phases 3–5; final cross-site QA remains Phase 6.
 
+## Colour, motion and new projects (claude/kind-fermi-uqn54a)
+
+Project pages redesigned with per-project accents, framed real screenshots, facts strip, reading-progress contents and a next-project card. Fuel Fleet Management System and Instagram Follow Checker added from their public READMEs (roles unknown, kept null; Fuel Fleet business figures blurred in its screenshot). CSE Analyzer screenshot added and moved second in Work. Playground expanded to 13 experiments. Beyond now covers Investing, Building businesses, Tennis and Creative design. Journey marker reads "I'm here". Site-wide colour and motion layer in `colour-motion.css`. Lint, typecheck and build pass; Playwright 140/144 pass, the 4 failures are the pre-existing contact-form tests (`contact-form.spec.ts:34` and `:46`, desktop and mobile).
+
 ## Page redesign (claude/kind-fermi-uqn54a)
 
 Home star bursts now flash. Work, Expertise, Journey, Playground and Beyond are redesigned, and My CSE Intelligent Analyzer is added as a fifth project from its README and specification; see docs/REDESIGN.md. Sanupa is the CSE analyzer's sole developer (confirmed by the user).

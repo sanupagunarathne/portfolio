@@ -10,13 +10,13 @@ for (const [index, project] of projects.entries()) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(project.title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", project.summary);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", `${project.title} — Sanupa Gunarathne`);
-    for (const title of ["Overview", "The problem", "My role", ...(project.slug === "paddock-labs" ? ["Proposed features", "Proposed technology stack"] : project.slug === "eatwhat" ? ["Documented features", "Documented technology stack"] : project.slug === "cse-analyzer" ? ["Specified features", "Specified technology stack"] : ["Main features", "Technology stack"]), "Development approach", "Challenges", "Results & progress", ...(caseStudies[project.slug].gallery.length ? ["Image gallery"] : [])]) {
+    for (const title of ["Overview", "The problem", "My role", ...(({ proposal: ["Proposed features", "Proposed technology stack"], readme: ["Documented features", "Documented technology stack"], spec: ["Specified features", "Specified technology stack"] } as Record<string, string[]>)[caseStudies[project.slug].sourceKind ?? ""] ?? ["Main features", "Technology stack"]), "Development approach", "Challenges", "Results & progress", ...(caseStudies[project.slug].gallery.length ? ["Image gallery"] : [])]) {
       await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     }
     await expect(page.locator(".case-gallery figure")).toHaveCount(caseStudies[project.slug].gallery.length);
     await expect(page.locator(".case-gallery .gallery-opener")).toHaveCount(0);
     await expect(page.locator("#role")).toContainText(project.slug === "paddock-labs" ? "AI & ML lead" : project.slug === "cse-analyzer" ? "Sole developer" : "To be documented");
-    await expect(page.locator("#progress")).toContainText(project.slug === "paddock-labs" ? "not measured results" : project.slug === "eatwhat" ? "catalogue remains illustrative" : project.slug === "cse-analyzer" ? "not investment advice" : "No completion, deployment or measured outcomes are claimed");
+    await expect(page.locator("#progress")).toContainText(project.slug === "paddock-labs" ? "not measured results" : project.slug === "eatwhat" ? "catalogue remains illustrative" : project.slug === "cse-analyzer" ? "not investment advice" : project.slug === "fuel-fleet" ? "owner approval" : project.slug === "follow-checker" ? "No store listing" : "No completion, deployment or measured outcomes are claimed");
     await expect(page.getByRole("link", { name: "Live demo", exact: false })).toHaveCount(0);
     const next = projects[(index + 1) % projects.length];
     const nextLink = page.getByRole("navigation", { name: "Next project", exact: true }).getByRole("link", { name: new RegExp(next.title) });
@@ -83,7 +83,8 @@ for (const slug of ['paddock-labs', 'eatwhat']) {
   const capture=page.getByRole('img',{name:`${project.title} actual website hero`,exact:true});
   await expect(capture).toBeVisible();
   await expect.poll(()=>capture.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  const ratio=await capture.evaluate(el=>{const b=el.getBoundingClientRect();return b.width/b.height;});
+  // Layout size, not the transformed box: the frame tilts in on load.
+  const ratio=await capture.evaluate(el=>(el as HTMLElement).offsetWidth/(el as HTMLElement).offsetHeight);
   expect(ratio).toBeCloseTo(project.screenshotSize!.width/project.screenshotSize!.height,2);
   await expect(page.locator('.project-site-pending')).toHaveCount(0);
   await expect(page.locator('.project-site-visit a').first()).toHaveAttribute('href',project.demo!);
