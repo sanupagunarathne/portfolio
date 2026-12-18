@@ -1,11 +1,13 @@
 .minimal-home { position:relative; isolation:isolate; min-height:calc(100svh - 110px); display:grid; place-items:center; padding:clamp(2rem,8vw,7rem); }
 .home-sky {
-  position:absolute; inset:-6px; width:calc(100% + 12px); height:calc(100% + 12px);
+  position:absolute; inset:-18px; width:calc(100% + 36px); height:calc(100% + 36px);
   z-index:-1; pointer-events:none; background:#000 url("/images/home-stars.webp") center / cover;
 }
 :root[data-theme="light"] .home-sky { filter:invert(1); mix-blend-mode:multiply; opacity:.76; }
 .minimal-home { overflow:clip; }
 .home-sky, .home-intro { translate:var(--sky-offset, none); }
+.sky-whiteout { position:fixed; inset:0; z-index:2147483000; pointer-events:none; background:#fff; opacity:0; }
+@media (prefers-reduced-motion:reduce) { .sky-whiteout { display:none; } }
 .sky-toggle {
   display:none; position:absolute; right:clamp(1rem,3vw,3rem); top:max(1rem, env(safe-area-inset-top));
   width:44px; height:44px; place-items:center; border:1px solid color-mix(in srgb, currentColor 24%, transparent);

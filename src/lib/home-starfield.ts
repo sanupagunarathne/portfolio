@@ -77,6 +77,16 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
   if (!context || !canvas.parentElement) return null;
   const ctx = context;
   const home = canvas.parentElement;
+  // A full-screen white flash sits above everything, including the dock.
+  const whiteout = document.createElement("div");
+  whiteout.className = "sky-whiteout";
+  whiteout.setAttribute("aria-hidden", "true");
+  document.body.append(whiteout);
+  const clearEffects = () => {
+    home.style.removeProperty("--sky-offset");
+    home.style.removeProperty("--sky-flash");
+    whiteout.style.opacity = "0";
+  };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let width = 0, height = 0;
@@ -90,7 +100,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
     ctx.clearRect(0, 0, width, height);
     if (burst && elapsed - burst.time >= duration) {
       // Replace the spent star at the leading edge of the drifting layer.
-      home.style.removeProperty("--sky-offset");
+      clearEffects();
       burst.star.x = 0;
       burst = null;
     }
@@ -114,6 +124,9 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
     // Expose the flash so the page (the name) can catch the light too.
     if (flash > .01) home.style.setProperty("--sky-flash", flash.toFixed(3));
     else home.style.removeProperty("--sky-flash");
+    // The whole screen turns white for an instant, then fades back to the night sky.
+    const white = burst ? Math.min(1, age / .04) * Math.exp(-age * 4.2) * .92 : 0;
+    whiteout.style.opacity = white > .005 ? white.toFixed(3) : "0";
     if (flash > .01) {
       const lightTheme = document.documentElement.dataset.theme === "light";
       const wash = ctx.createRadialGradient(bx, by, 0, bx, by, reach);
@@ -151,10 +164,10 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       drawBurst(ctx, burst, age);
       ctx.restore();
       // One clock drives both impact and camera movement. Keep controls steady.
-      const strength = 4 * Math.max(0, 1 - age / .36) ** 2;
+      const strength = 14 * Math.max(0, 1 - age / .6) ** 2;
       if (strength && !paused) {
-        const x = Math.cos(age * 95) * strength, y = Math.sin(age * 133) * strength;
-        home.style.setProperty("--sky-offset", x + "px " + y + "px");
+        const x = Math.cos(age * 83) * strength, y = Math.sin(age * 121 + 1) * strength * .8;
+        home.style.setProperty("--sky-offset", x.toFixed(2) + "px " + y.toFixed(2) + "px");
       } else {
         home.style.removeProperty("--sky-offset");
       }
@@ -176,8 +189,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
   function sync() {
     cancelAnimationFrame(frame);
     previous = 0;
-    home.style.removeProperty("--sky-offset");
-    home.style.removeProperty("--sky-flash");
+    clearEffects();
     if (reduced.matches) {
       burst = null;
       nextBurst = elapsed + random(3, 6);
@@ -211,8 +223,8 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       observer.disconnect();
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
-      home.style.removeProperty("--sky-offset");
-      home.style.removeProperty("--sky-flash");
+      clearEffects();
+      whiteout.remove();
     },
   };
 }
