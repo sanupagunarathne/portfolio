@@ -42,7 +42,7 @@ export function JourneyLine() {
             <span className="transit-dot" aria-hidden="true" />
             <span className="transit-label">{item.label}</span>
             <span className="transit-title">{item.title}</span>
-            {item.here && <span className="transit-here">You are here</span>}
+            {item.here && <span className="transit-here">I&apos;m here</span>}
           </button>
         </li>)}
       </ol>

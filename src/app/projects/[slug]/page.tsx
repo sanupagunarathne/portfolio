@@ -6,8 +6,12 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { caseStudies } from "@/data/case-studies";
 import { ProjectSiteHero } from "@/components/project-site-hero";
+import { ProjectToc } from "@/components/project-toc";
+import { accentFor } from "@/lib/project-accents";
+import { skills } from "@/data/skills";
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { MediaGallery } from "@/components/interest-gallery";
-import { MacWindow } from "@/components/mac-window";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -30,6 +34,11 @@ const contents = [
   ["features", "Features"], ["stack", "Technology stack"], ["approach", "Development approach"],
   ["challenges", "Challenges"], ["progress", "Results & progress"], ["gallery", "Image gallery"],
 ] as const;
+const withGallery = contents;
+const withoutGallery = contents.filter(([id]) => id !== "gallery");
+
+const evidence = { proposal: "Proposed", readme: "Documented", spec: "Specified" } as const;
+const sourceLine = { proposal: "From the team's supervisor proposal", readme: "From the project's README and docs", spec: "From the project's README and specification" } as const;
 
 function Pending({ children }: { children: string }) {
   return <p className="case-pending"><span className="content-note">To be documented</span>{children}</p>;
@@ -43,24 +52,46 @@ export default async function ProjectPage({ params }: Props) {
   const study = caseStudies[slug];
   if (!study) notFound();
   const next = projects[(index + 1) % projects.length];
+  const kind = study.sourceKind;
+  const label = kind ? evidence[kind] : null;
+  const icons = new Map(skills.map(skill => [skill.name.toLowerCase(), skill.icon]));
+  const iconFor = (name: string) => icons.get(name.toLowerCase()) ?? icons.get(name.toLowerCase().replace(/ \d+$/, ""));
+  const style = { "--pj": accentFor(project.slug), "--pj-next": accentFor(next.slug) } as CSSProperties;
 
-  return <main id="main-content" tabIndex={-1} className="case-page page-width site-first-case">
-    <ProjectSiteHero project={project} />
-    <div className="project-information-heading"><BackLink href={`/work?project=${project.slug}`} destination="Work" /><p className="eyebrow">PROJECT INFORMATION / {project.title}</p><p className="case-lead">{project.summary}</p><p className="case-status"><span className="status-dot" aria-hidden="true" />{project.status}</p>{project.github && <a className="text-link project-repository" href={project.github} target="_blank" rel="noopener noreferrer">View source on GitHub <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}{study.source && <p className="proposal-source">{study.source}</p>}</div>
-    <div className="case-layout">
-      <nav className="case-contents" aria-label="Case study contents"><p className="eyebrow">IN THIS STUDY</p><ol>{contents.filter(([id]) => id !== "gallery" || study.gallery.length > 0).map(([id, title]) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ol></nav>
+  return <main id="main-content" tabIndex={-1} className="case-page site-first-case pj-page" style={style}>
+    <div className="pj-topbar page-width"><BackLink href={`/work?project=${project.slug}`} destination="Work" /><span className="pj-count" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span></div>
+    <ProjectSiteHero project={project} kicker={kind ? sourceLine[kind] : "Details still being documented"} />
+    <dl className="pj-facts page-width" data-stagger>
+      <div className="spot"><dt>Status</dt><dd>{project.status}</dd></div>
+      <div className="spot"><dt>Role</dt><dd>{study.role ? study.role.split(/[.(]/)[0].trim() : "To be confirmed"}</dd></div>
+      <div className="spot"><dt>Evidence</dt><dd>{label ?? "Not yet documented"}</dd></div>
+      <div className="spot"><dt>Stack</dt><dd>{project.technologies.length} technologies</dd></div>
+    </dl>
+    <div className="project-information-heading page-width">{study.source && <p className="proposal-source">{study.source}</p>}</div>
+    <div className="case-layout page-width">
+      <ProjectToc items={study.gallery.length ? withGallery : withoutGallery} />
       <div className="case-story">
-        <section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Overview</h2><p>{project.note}</p>{study.flow && <div className="proposal-flow"><h3>{study.sourceKind === "proposal" ? "Proposed data flow" : "How it works"}</h3><ol>{study.flow.map(step => <li key={step.label}><span>{step.label}</span><strong>{step.title}</strong><p>{step.description}</p></li>)}</ol></div>}<MacWindow title={`${project.slug}.info`}><dl className="case-facts"><dt>Project</dt><dd>{project.title}</dd><dt>Area</dt><dd>{project.category}</dd><dt>Status</dt><dd>{project.status}</dd><dt>Role</dt><dd>{study.role ?? "To be confirmed"}</dd></dl></MacWindow></section>
-        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><p>{study.problem}</p></section>
-        <section id="role" aria-labelledby="role-title"><h2 id="role-title">My role</h2>{study.role ? <p>{study.role}</p> : <Pending>My individual responsibilities and contributions have not yet been supplied.</Pending>}</section>
-        <section id="features" aria-labelledby="features-title"><h2 id="features-title">{study.sourceKind === "proposal" ? "Proposed features" : study.sourceKind === "readme" ? "Documented features" : study.sourceKind === "spec" ? "Specified features" : "Main features"}</h2>{study.features?.length ? <ul>{study.features.map(feature => <li key={feature}>{feature}</li>)}</ul> : <Pending>Verified features will be listed here. Planned capabilities are not presented as delivered.</Pending>}</section>
-        <section id="stack" aria-labelledby="stack-title"><h2 id="stack-title">{study.sourceKind === "proposal" ? "Proposed technology stack" : study.sourceKind === "readme" ? "Documented technology stack" : study.sourceKind === "spec" ? "Specified technology stack" : "Technology stack"}</h2><ul className="tag-list" aria-label="Project technologies">{project.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul></section>
-        <section id="approach" aria-labelledby="approach-title"><h2 id="approach-title">Development approach</h2>{study.approach ? <p>{study.approach}</p> : <Pending>Architecture decisions, implementation steps and development workflow are still to be documented.</Pending>}</section>
-        <section id="challenges" aria-labelledby="challenges-title"><h2 id="challenges-title">Challenges</h2>{study.challenges?.length ? <ul>{study.challenges.map(challenge => <li key={challenge}>{challenge}</li>)}</ul> : <Pending>Specific technical challenges and how they were addressed have not yet been confirmed.</Pending>}</section>
-        <section id="progress" aria-labelledby="progress-title"><h2 id="progress-title">Results &amp; progress</h2>{study.progress ? <p>{study.progress}</p> : <Pending>{`Current recorded status: ${project.status}. No completion, deployment or measured outcomes are claimed.`}</Pending>}</section>
+        <section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Overview</h2><p className="pj-lede">{project.note}</p>
+          {study.flow && <div className="proposal-flow"><h3>{kind === "proposal" ? "Proposed data flow" : "How it works"}</h3><ol data-stagger>{study.flow.map(step => <li key={step.label} className="spot"><span>{step.label}</span><strong>{step.title}</strong><p>{step.description}</p></li>)}</ol></div>}
+        </section>
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><blockquote className="pj-quote" data-reveal><p>{study.problem}</p></blockquote></section>
+        <section id="role" aria-labelledby="role-title"><h2 id="role-title">My role</h2>{study.role ? <p className="pj-role" data-reveal>{study.role}</p> : <Pending>My individual responsibilities and contributions have not yet been supplied.</Pending>}</section>
+        <section id="features" aria-labelledby="features-title"><h2 id="features-title">{label ? `${label} features` : "Main features"}</h2>{study.features?.length ? <ol className="pj-features" data-stagger>{study.features.map((feature, i) => <li key={feature} className="spot"><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><p>{feature}</p></li>)}</ol> : <Pending>Verified features will be listed here. Planned capabilities are not presented as delivered.</Pending>}</section>
+        <section id="stack" aria-labelledby="stack-title"><h2 id="stack-title">{label ? `${label} technology stack` : "Technology stack"}</h2><ul className="tag-list pj-stack" aria-label="Project technologies" data-stagger>{project.technologies.map(technology => { const icon = iconFor(technology); return <li key={technology}>{icon && <Image src={icon} alt="" width={18} height={18} unoptimized />}{technology}</li>; })}</ul></section>
+        <section id="approach" aria-labelledby="approach-title"><h2 id="approach-title">Development approach</h2>{study.approach ? <p data-reveal>{study.approach}</p> : <Pending>Architecture decisions, implementation steps and development workflow are still to be documented.</Pending>}</section>
+        <section id="challenges" aria-labelledby="challenges-title"><h2 id="challenges-title">Challenges</h2>{study.challenges?.length ? <ul className="pj-challenges" data-stagger>{study.challenges.map(challenge => <li key={challenge} className="spot">{challenge}</li>)}</ul> : <Pending>Specific technical challenges and how they were addressed have not yet been confirmed.</Pending>}</section>
+        <section id="progress" aria-labelledby="progress-title"><h2 id="progress-title">Results &amp; progress</h2>{study.progress ? <p className="pj-progress" data-reveal>{study.progress}</p> : <Pending>{`Current recorded status: ${project.status}. No completion, deployment or measured outcomes are claimed.`}</Pending>}</section>
         {study.gallery.length > 0 && <section id="gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">Image gallery</h2><p>Space for the real project, in detail.</p><MediaGallery items={study.gallery} kind="screenshot" className="case-gallery" /></section>}
       </div>
     </div>
-    <nav className="next-project" aria-label="Next project"><p className="eyebrow">KEEP EXPLORING</p><Link href={`/projects/${next.slug}`}><span><span className="content-note">Next project</span><span>{next.title}</span></span><ArrowUpRight aria-hidden="true" size={32} /></Link><Link className="text-link" href={`/work?project=${project.slug}`}>All projects</Link></nav>
+    <nav className="next-project pj-next page-width" aria-label="Next project">
+      <p className="eyebrow">KEEP EXPLORING</p>
+      <Link href={`/projects/${next.slug}`} className="pj-next-card spot">
+        <span className="pj-next-copy"><span className="content-note">Next project</span><span className="pj-next-title">{next.title}</span><span className="pj-next-cat">{next.category}</span></span>
+        {next.screenshot ? <Image src={next.screenshot} alt="" width={next.screenshotSize?.width ?? 1600} height={next.screenshotSize?.height ?? 900} sizes="(max-width: 767px) 90vw, 480px" className="pj-next-shot" /> : <span className="pj-next-shot pj-next-empty" aria-hidden="true">{next.title}</span>}
+        <ArrowUpRight aria-hidden="true" size={32} className="pj-next-arrow" />
+      </Link>
+      <Link className="text-link" href={`/work?project=${project.slug}`}>All projects</Link>
+    </nav>
   </main>;
 }

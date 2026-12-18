@@ -18,3 +18,11 @@ The user disliked the earlier Work, Expertise, Journey, Playground and Beyond de
 ## Removed code
 
 `cinematic-work`, `journey-scene`, `planet`, `lib/journey`, `retro-computer`, `expertise-sculpture`, `sculpture-scene`, `sculpture-fallback`, `expertise`, `use-bubble-field`, `playground` and `journey` components, plus their tests (`work-universe`, `sculpture`, `animation` and bubble/timeline cases). `tests/redesign.spec.ts` covers the new pages.
+
+## December 2026 follow-up: colour, motion and new projects
+
+- Project pages: accent-coloured hero, framed real screenshot, facts strip, reading-progress contents, feature and challenge cards, next-project card with preview.
+- Projects added from public READMEs: Fuel Fleet Management System (business figures blurred in its screenshot) and Instagram Follow Checker. CSE Analyzer now has its supplied screenshot and sits second in Work.
+- Playground: 13 experiments. New: Murmuration (boids), Chaos pendulums (RK4), Gravity slingshot (N-body), Maze solver (DFS + A*/Dijkstra), Ripple tank (2D wave equation), Game of Life, Infinite zoom (Mandelbrot), Noise currents (Perlin flow field), Sorting race (generators).
+- Beyond: Investing (compounding illustration) and Building businesses (break-even chart) replace Photography and Motorcycling.
+- Site-wide: scroll-progress spectrum bar, staggered reveals, pointer-following light on cards, coloured Work rows and Expertise hubs, flowing lit links, "I'm here" on Journey, tilting About portrait, spectrum contact focus glow.

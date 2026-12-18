@@ -12,7 +12,7 @@ import { PortraitOrbit } from "@/components/portrait-orbit";
 
 export function AboutContent() { return <section id="about" className="about-editorial page-width" aria-labelledby="about-name">
  <div className="about-editorial-copy"><p className="eyebrow">SOFTWARE ENGINEERING / SRI LANKA</p><h2 id="about-name" aria-label={personal.name}>Sanupa<br/>Gunarathne<span>.</span></h2><p>I’m a Software Engineering undergraduate at IIT Sri Lanka, studying with the University of Westminster. I build web interfaces and APIs, connecting clear design with practical software.</p><p>My projects explore <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React interfaces</a>, <a href="https://expressjs.com/" target="_blank" rel="noopener noreferrer">Express APIs</a>, and <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">PostgreSQL databases</a>. This portfolio brings those ideas together with <a href="https://nextjs.org/" target="_blank" rel="noopener noreferrer">Next.js</a> and <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js</a>.</p><a className="text-link" href="/contact">Let’s talk <ArrowUpRight size={16} aria-hidden="true"/></a><Image className="personal-signature" src="/images/portraits/sanupa-signature.png" alt="Sanupa — redesigned personal signature with a crimson orbit" width={420} height={210}/></div>
- <div className="portrait-composition"><PortraitOrbit/><div className="portrait-placeholder"><Image src={personal.heroPortrait!} alt="Halftone portrait of Sanupa Gunarathne" fill sizes="(max-width:767px) 90vw, 40vw" priority className="hero-photo"/></div></div>
+ <div className="portrait-composition tilt"><PortraitOrbit/><div className="portrait-placeholder"><Image src={personal.heroPortrait!} alt="Halftone portrait of Sanupa Gunarathne" fill sizes="(max-width:767px) 90vw, 40vw" priority className="hero-photo"/></div></div>
  </section>; }
 
 export function ExpertiseContent() { return (
@@ -38,7 +38,7 @@ export function PlaygroundContent() { return (
 
 export function BeyondContent() { return (
   <section id="beyond" className="redesign-page page-width" tabIndex={-1} aria-labelledby="beyond-title">
-    <header className="redesign-intro"><p className="eyebrow">BEYOND THE SCREEN</p><h2 id="beyond-title">Four ways<br />I notice things.</h2><p>Photography, riding, tennis and design shape how I look at interfaces. Each one has a small toy built in code; my own photos will join them when they are added.</p></header>
+    <header className="redesign-intro"><p className="eyebrow">BEYOND THE SCREEN</p><h2 id="beyond-title">Four things<br />I care about.</h2><p>Investing, building businesses, tennis and design shape how I think about products. Each one has a small toy built in code to play with; my own photos will join them when they are added.</p></header>
     <BeyondChapters />
   </section>
 ); }
