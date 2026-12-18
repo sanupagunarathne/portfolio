@@ -10,7 +10,7 @@ No personal images, screenshots, email or résumé have been supplied. Keep visi
 | EatWhat screenshots (landscape 16:10) | /images/projects/eatwhat-01.webp, -02.webp |
 | Campus Slot screenshots (landscape 16:10) | /images/projects/campus-slot-01.webp, -02.webp |
 | NEX Installer screenshots (landscape 16:10) | /images/projects/nex-installer-01.webp, -02.webp |
-| Interest photos | /images/interests/photography.webp, motorcycling.webp, tennis.webp, design.webp |
+| Interest photos | /images/interests/tennis.webp, design.webp (photography and motorcycling removed at the user's request, Dec 2026) |
 | Résumé | /resume/sanupa-gunarathne.pdf |
 
 Put files under public/ using these paths. Provide meaningful alt text based on actual image content. Keep photographs authentic; do not generate substitutes. Set contact email in src/data/personal.ts once provided. Project links, roles, milestones and statuses still require verification.

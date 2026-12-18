@@ -24,7 +24,7 @@ export const buildSystems: BuildSystem[] = [
   {
     slug: "fuel-fleet", title: "Fuel Fleet Management System", caseStudy: "/projects/fuel-fleet", evidenceKind: "readme",
     question: "How does a fleet owner know what each bowser really earned this month?",
-    evidence: "Architecture from the public repository's README and design documents; verified in development there, not re-run here. Individual role not stated.",
+    evidence: "Architecture from the public repository's README and design documents; verified in development there, not re-run here. My role: sole developer.",
     stages: [
       { id: "sign-in", name: "Sign in", does: "A privately provisioned owner signs in, with no public sign-up.", tools: ["Supabase Auth", "TOTP MFA"], decision: "The API requires a verified second factor and an enabled profile before any business data is returned." },
       { id: "record", name: "Record", does: "Trips, crew, expenses, advances and salary payments are entered against one vehicle.", tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query"], decision: "Duplicate trip references and retried submissions are caught with idempotency keys." },
