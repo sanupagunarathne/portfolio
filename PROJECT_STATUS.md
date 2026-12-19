@@ -12,7 +12,7 @@ Project pages redesigned with per-project accents, framed real screenshots, fact
 
 ## Sound and Playground card (claude/kind-fermi-uqn54a)
 
-New synthesized sound engine (docs/SOUND.md) with Home explosion booms and per-experiment Playground sounds; Home starfield pause button removed; lab Play/Pause only under reduced motion; experiment list moved inside the Playground card with keyboard navigation; Playground heading now says thirteen. Lint, typecheck, build pass; Playwright 153/158, the 4 pre-existing contact-form failures remain (an axe contrast failure on the new tags was fixed and re-verified).
+New synthesized sound engine (docs/SOUND.md) with Home explosion booms and per-experiment Playground sounds; Home starfield pause button removed; lab Play/Pause only under reduced motion; experiment list moved inside the Playground card with keyboard navigation; Playground heading now says thirteen. Lint, typecheck, build pass; Playwright 150/154, the 4 failures are the pre-existing contact-form tests (an axe contrast failure on the new tags was fixed and re-verified).
 
 ## Roles and interests follow-up (claude/kind-fermi-uqn54a)
 
