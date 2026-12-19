@@ -112,8 +112,8 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       if (candidates.length) {
         const star = candidates[Math.floor(Math.random() * candidates.length)];
         burst = explode(star, elapsed, width);
-        // The boom is panned toward the star that blew up.
-        sfx("explosion", { pan: (star.x * 2 - 1) * .7 });
+        // The flash sounds like a lightning strike, panned toward the star.
+        sfx("thunder", { pan: (star.x * 2 - 1) * .6 });
         nextBurst = elapsed + random(7, 15);
       }
     }

@@ -67,7 +67,7 @@ test("experiment list sits inside the card and supports arrow keys", async ({ pa
   await expect(page.locator(".lab-buttons").getByRole("button", { name: /^(Play|Pause)$/ })).toHaveCount(0);
 });
 
-test("a Home star explosion plays a boom when sound is on", async ({ page }) => {
+test("a Home star flash plays a lightning thunderclap when sound is on", async ({ page }) => {
   await countVoices(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
@@ -75,6 +75,6 @@ test("a Home star explosion plays a boom when sound is on", async ({ page }) => 
   const before = await voices(page);
   // The shake marks the moment of impact.
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".home-sky")!).translate !== "none", null, { timeout: 20000 });
-  // The explosion layers a crack, body, sub-bass and debris crackles.
+  // The thunderclap layers a crack, sizzle, body, rolling rumble and sub-bass.
   expect(await voices(page)).toBeGreaterThan(before + 10);
 });

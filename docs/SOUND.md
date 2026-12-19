@@ -14,7 +14,7 @@ All sound is synthesized live with Web Audio in `src/lib/sfx.ts`. No audio files
 | Place | Sound |
 | --- | --- |
 | Every control | Hover blip; click, link, toggle on/off, menu and "How it works" open/close; tabs pluck a rising scale; sliders tick at a pitch that follows the value |
-| Home | Each star explosion: a crack, falling noise body, sub-bass boom and debris crackles, panned to the star |
+| Home | Each star flash is a lightning strike: a sharp crack with echoes, a tearing sizzle, then four seconds of rolling thunder from brown noise, panned to the star |
 | Circles that draw | Chime when your drawing is rebuilt |
 | Racing line | Whoosh and engine rev when a lap is run |
 | Tearable cloth | Rips as threads tear or are cut; gust whoosh |

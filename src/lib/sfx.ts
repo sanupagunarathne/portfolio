@@ -5,7 +5,7 @@
 export type SoundName =
   | "hover" | "click" | "link" | "toggleOn" | "toggleOff" | "open" | "close"
   | "explosion" | "whoosh" | "chime" | "success" | "drop" | "pop" | "thud"
-  | "tear" | "tick" | "pluck" | "zap" | "flutter" | "screech" | "crumble" | "shuffle" | "swell";
+  | "tear" | "tick" | "pluck" | "zap" | "flutter" | "screech" | "crumble" | "shuffle" | "swell" | "thunder";
 
 export type SoundOptions = {
   /** 0–1 loudness multiplier. */
@@ -21,12 +21,13 @@ let context: AudioContext | null = null;
 let master: GainNode | null = null;
 let reverb: ConvolverNode | null = null;
 let noise: AudioBuffer | null = null;
+let brown: AudioBuffer | null = null;
 const lastPlayed = new Map<SoundName, number>();
 
 // Minimum spacing per sound, so dragging or fast simulations never machine-gun.
 const spacing: Partial<Record<SoundName, number>> = {
   hover: .06, click: .04, link: .04, tick: .018, pluck: .03, tear: .05, drop: .05, pop: .05,
-  thud: .08, flutter: .25, crumble: .3, whoosh: .12, explosion: .8, chime: .12, success: .2,
+  thud: .08, flutter: .25, crumble: .3, whoosh: .12, explosion: .8, thunder: 2.5, chime: .12, success: .2,
 };
 
 export function soundEnabled() { return enabled; }
@@ -46,7 +47,7 @@ export function unlockSound() {
 
 export function closeSound() {
   void context?.close().catch(() => {});
-  context = master = reverb = noise = null;
+  context = master = reverb = noise = brown = null;
 }
 
 function build() {
@@ -77,7 +78,13 @@ function build() {
   wet.gain.value = .22;
   room.connect(wet); wet.connect(out);
 
-  context = ctx; master = out; reverb = room; noise = buffer;
+  // Four seconds of brown noise (integrated white noise): the deep, soft texture of thunder.
+  const deep = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+  const d = deep.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < d.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+
+  context = ctx; master = out; reverb = room; noise = buffer; brown = deep;
 }
 
 type Bus = { ctx: AudioContext; at: number; input: AudioNode; send: (amount: number) => AudioNode };
@@ -187,6 +194,43 @@ export function sfx(name: SoundName, options: SoundOptions = {}) {
     case "shuffle": {
       const b = bus(options, .6); if (!b) return;
       for (let i = 0; i < 7; i++) tone(b, "triangle", 300 + Math.random() * 900, 300, b.at + i * .035, .025, .002, .05);
+      return;
+    }
+    case "thunder": {
+      // A nearby lightning strike: a sharp crack, a tearing sizzle, then rolling rumble.
+      const b = bus(options, 6); if (!b || !brown) return;
+      const { ctx, at } = b;
+      // 1. The crack: a bright, very short broadband snap with a couple of echoes.
+      for (const [delay, level] of [[0, .6], [.035, .35], [.09, .22]] as const) hiss(b, "highpass", 2400, 1200, at + delay, level, .001, .09, .6, .45);
+      // 2. The sizzle: dense random crackles as the channel tears through the air.
+      for (let i = 0; i < 40; i++) {
+        const t = at + Math.random() ** 1.6 * .45;
+        hiss(b, "bandpass", 1500 + Math.random() * 5000, 900, t, (.04 + Math.random() * .09) * (1 - (t - at) / .5), .0008, .012 + Math.random() * .03, 3, .3);
+      }
+      // 3. The ripping midrange body falling away.
+      hiss(b, "bandpass", 1800, 260, at + .01, .35, .006, .9, .7, .5);
+      // 4. The rumble: brown noise through a low-pass, swelling in uneven rolls for four seconds.
+      const src = ctx.createBufferSource();
+      src.buffer = brown;
+      src.playbackRate.value = .9 + Math.random() * .2;
+      const low = ctx.createBiquadFilter();
+      low.type = "lowpass"; low.Q.value = .5;
+      low.frequency.setValueAtTime(900, at); low.frequency.exponentialRampToValueAtTime(160, at + 3.8);
+      const roll = ctx.createGain();
+      roll.gain.setValueAtTime(0, at);
+      roll.gain.linearRampToValueAtTime(.9, at + .08);
+      let t = at + .25;
+      while (t < at + 3.6) {
+        // Each roll is a later, quieter reflection off distant terrain and cloud.
+        const fade = 1 - (t - at) / 4;
+        roll.gain.linearRampToValueAtTime((.25 + Math.random() * .55) * fade, t);
+        t += .18 + Math.random() * .45;
+      }
+      roll.gain.exponentialRampToValueAtTime(.0001, at + 4.4);
+      src.connect(low); low.connect(roll); roll.connect(b.input); roll.connect(b.send(.6));
+      src.start(at); src.stop(at + 4.5);
+      // 5. A felt sub-bass thump under the crack.
+      tone(b, "sine", 70, 32, at, .45, .004, 1.4);
       return;
     }
     case "explosion": {
