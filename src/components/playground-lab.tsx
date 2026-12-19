@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 
 const loading = () => <div className="lab-experiment lab-loading"><div className="lab-canvas" /><p className="lab-hint">Loading experiment…</p></div>;
 const FourierLab = dynamic(() => import("./lab/fourier").then(m => m.FourierLab), { ssr: false, loading });
@@ -38,17 +38,32 @@ export function PlaygroundLab() {
   const [active, setActive] = useState<string>(experiments[0].id);
   const experiment = experiments.find(item => item.id === active)!;
   const { View } = experiment;
+  // Arrow keys, Home and End move between experiments (roving tab stop).
+  const move = (event: KeyboardEvent<HTMLDivElement>) => {
+    const index = experiments.findIndex(item => item.id === active);
+    const next = { ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1, Home: 0, End: experiments.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const item = experiments[(next + experiments.length) % experiments.length];
+    setActive(item.id);
+    document.getElementById(`lab-tab-${item.id}`)?.focus();
+  };
   return <div className="lab">
-    <div className="lab-picker" role="tablist" aria-label="Experiments">
-      {experiments.map((item, index) => <button key={item.id} type="button" role="tab" id={`lab-tab-${item.id}`} aria-selected={item.id === active} aria-controls="lab-stage" onClick={() => setActive(item.id)} style={{ "--hue": item.hue } as CSSProperties}>
-        <span className="lab-index">{String(index + 1).padStart(2, "0")}</span><span className="lab-tag">{item.tag}</span><strong>{item.title}</strong>
-      </button>)}
+    <div className="lab-card" style={{ "--hue": experiment.hue } as CSSProperties}>
+      <div className="lab-rail">
+        <p className="lab-rail-title"><span>{experiments.length}</span> experiments</p>
+        <div className="lab-picker" role="tablist" aria-label="Experiments" aria-orientation="vertical" onKeyDown={move}>
+          {experiments.map((item, index) => <button key={item.id} type="button" role="tab" id={`lab-tab-${item.id}`} aria-selected={item.id === active} tabIndex={item.id === active ? 0 : -1} aria-controls="lab-stage" onClick={() => setActive(item.id)} style={{ "--hue": item.hue } as CSSProperties}>
+            <span className="lab-index">{String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong><span className="lab-tag">{item.tag}</span>
+          </button>)}
+        </div>
+      </div>
+      <section id="lab-stage" role="tabpanel" aria-labelledby={`lab-tab-${active}`} className="lab-stage">
+        <header className="lab-stage-head"><h3>{experiment.title}</h3><p>{experiment.summary}</p></header>
+        <View key={active} />
+        <details className="lab-how"><summary>How it works</summary><p>{experiment.how}</p><ul>{experiment.tech.map(item => <li key={item}>{item}</li>)}</ul></details>
+      </section>
     </div>
-    <section id="lab-stage" style={{ "--hue": experiment.hue } as CSSProperties} role="tabpanel" aria-labelledby={`lab-tab-${active}`} className="lab-stage">
-      <header className="lab-stage-head"><h3>{experiment.title}</h3><p>{experiment.summary}</p></header>
-      <View key={active} />
-      <details className="lab-how"><summary>How it works</summary><p>{experiment.how}</p><ul>{experiment.tech.map(item => <li key={item}>{item}</li>)}</ul></details>
-    </section>
     <noscript><p className="lab-noscript">These experiments are interactive and need JavaScript.</p></noscript>
   </div>;
 }

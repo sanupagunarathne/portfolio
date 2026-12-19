@@ -116,8 +116,8 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "fuel-fleet": {
     sourceKind: "readme",
-    source: "Source: the public fuel-feet repository's README, requirements, architecture, financial-rules and implementation-checklist documents. Features below are as those documents describe them; this portfolio has not audited the running app. The client's rates and business figures are not reproduced, and the screenshot's figures are blurred. Individual role is not stated in the repository.",
-    role: null,
+    source: "Source: the public fuel-feet repository's README, requirements, architecture, financial-rules and implementation-checklist documents. Features below are as those documents describe them; this portfolio has not audited the running app. The client's rates and business figures are not reproduced, and the screenshot's figures are blurred. Role confirmed by Sanupa.",
+    role: "Sole developer (confirmed by Sanupa). The details above come from the repository's documentation rather than an audit of the running app.",
     flow: [
       {label:"01 / RECORD",title:"Trips, crew and costs",description:"Each completed trip, expense, advance and salary payment is entered against one vehicle and its actual crew."},
       {label:"02 / CALCULATE",title:"Exact money rules",description:"Revenue and crew pay follow the loaded one-way distance with rates effective for the trip's month, stored as integer cents."},
@@ -146,8 +146,8 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "follow-checker": {
     sourceKind: "readme",
-    source: "Source: the public instagram-follow-checker repository's README and extension manifest. Features below are as the README describes them; this portfolio has not audited the running app. Individual role is not stated in the repository.",
-    role: null,
+    source: "Source: the public instagram-follow-checker repository's README and extension manifest. Features below are as the README describes them; this portfolio has not audited the running app. Role confirmed by Sanupa.",
+    role: "Sole developer (confirmed by Sanupa). The details above come from the repository's documentation rather than an audit of the running app.",
     flow: [
       {label:"01 / IMPORT",title:"Your own export",description:"Select the followers and following JSON files from Instagram's export; both lists are detected automatically."},
       {label:"02 / VALIDATE",title:"Strict parsing",description:"Known schemas only, normalized usernames, deduplication and all-or-nothing imports with clear warnings."},

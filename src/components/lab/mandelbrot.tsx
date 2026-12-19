@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -61,6 +62,8 @@ export function MandelbrotLab() {
   }, restart);
 
   const go = (next: View) => {
+    // Diving in rises, pulling back falls.
+    sfx("whoosh", { pitch: next.span < view.current.span ? 1.5 : .6 });
     view.current = next; setZoom(Math.round(HOME.span / next.span));
     const { width, height } = stage.size.current; restart(width, height); stage.redraw();
   };

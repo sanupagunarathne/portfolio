@@ -10,6 +10,14 @@ The repository began with only a README at `0779ae1`. The complete user brief is
 
 Project pages redesigned with per-project accents, framed real screenshots, facts strip, reading-progress contents and a next-project card. Fuel Fleet Management System and Instagram Follow Checker added from their public READMEs (roles unknown, kept null; Fuel Fleet business figures blurred in its screenshot). CSE Analyzer screenshot added and moved second in Work. Playground expanded to 13 experiments. Beyond now covers Investing, Building businesses, Tennis and Creative design. Journey marker reads "I'm here". Site-wide colour and motion layer in `colour-motion.css`. Lint, typecheck and build pass; Playwright 140/144 pass, the 4 failures are the pre-existing contact-form tests (`contact-form.spec.ts:34` and `:46`, desktop and mobile).
 
+## Sound and Playground card (claude/kind-fermi-uqn54a)
+
+New synthesized sound engine (docs/SOUND.md) with Home explosion booms and per-experiment Playground sounds; Home starfield pause button removed; lab Play/Pause only under reduced motion; experiment list moved inside the Playground card with keyboard navigation; Playground heading now says thirteen. Lint, typecheck, build pass; Playwright 150/154, the 4 failures are the pre-existing contact-form tests (an axe contrast failure on the new tags was fixed and re-verified).
+
+## Roles and interests follow-up (claude/kind-fermi-uqn54a)
+
+User confirmed Sanupa is the sole developer of Fuel Fleet and Instagram Follow Checker. Photography and motorcycling are removed site-wide (About copy, Now off-screen list, personal description, asset list). Lint, typecheck, build pass; Playwright 142/146, the 4 failures are the pre-existing contact-form tests.
+
 ## Page redesign (claude/kind-fermi-uqn54a)
 
 Home star bursts now flash. Work, Expertise, Journey, Playground and Beyond are redesigned, and My CSE Intelligent Analyzer is added as a fifth project from its README and specification; see docs/REDESIGN.md. Sanupa is the CSE analyzer's sole developer (confirmed by the user).

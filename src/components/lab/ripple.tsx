@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -68,6 +69,7 @@ export function RippleLab() {
     const p = pointer(event, event.currentTarget), { width, height } = stage.size.current;
     const x = Math.round(p.x / width * t.w), y = Math.round(p.y / height * t.h);
     for (let oy = -2; oy <= 2; oy++) for (let ox = -2; ox <= 2; ox++) { const i = (y + oy) * t.w + x + ox; if (i > 0 && i < t.cur.length) t.cur[i] = 3; }
+    sfx("drop", { pan: (p.x / stage.size.current.width * 2 - 1) * .6, pitch: .8 + (1 - p.y / height) * .6 });
     if (!stage.playing) stage.setPlaying(true);
   };
 

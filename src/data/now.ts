@@ -24,5 +24,5 @@ export const now = {
     { title: "Stack map", where: "Expertise", href: "/expertise", note: "Every technology wired to the projects that use it, with no ratings." },
   ],
 
-  offScreen: ["Photography", "Motorcycling", "Tennis", "Graphic design"],
+  offScreen: ["Investing", "Building businesses", "Tennis", "Graphic design"],
 };

@@ -120,3 +120,10 @@ test("Beyond toys respond and no photos are faked", async ({ page }) => {
   await expect(page.locator(".beyond-photo-note")).toHaveCount(2);
   await expect(page.locator(".beyond-chapters img")).toHaveCount(0);
 });
+
+test("photography and motorcycling are gone from every personal page", async ({ page }) => {
+  for (const path of ["/", "/about", "/now", "/beyond"]) {
+    await page.goto(path);
+    await expect(page.locator("body")).not.toContainText(/photograph(y|er)|motorcycl/i);
+  }
+});

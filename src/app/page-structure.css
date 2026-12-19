@@ -8,15 +8,6 @@
 .home-sky, .home-intro { translate:var(--sky-offset, none); }
 .sky-whiteout { position:fixed; inset:0; z-index:2147483000; pointer-events:none; background:#fff; opacity:0; }
 @media (prefers-reduced-motion:reduce) { .sky-whiteout { display:none; } }
-.sky-toggle {
-  display:none; position:absolute; right:clamp(1rem,3vw,3rem); top:max(1rem, env(safe-area-inset-top));
-  width:44px; height:44px; place-items:center; border:1px solid color-mix(in srgb, currentColor 24%, transparent);
-  border-radius:50%; background:transparent; color:var(--color-ink);
-}
-.sky-toggle:hover { border-color:currentColor; }
-@media (prefers-reduced-motion:no-preference) {
-  .home-sky[data-ready] + .sky-toggle { display:grid; }
-}
 .home-intro { width:min(100%,720px); padding-block:3rem; }
 .home-intro h1 { font-family:var(--font-sans); font-weight:600; font-size:clamp(2.3rem,5vw,4.4rem); letter-spacing:-.055em; line-height:1.1; text-wrap:balance; }
 .home-intro p { max-width:45ch; margin-top:1.6rem; font-size:clamp(1rem,1.6vw,1.2rem); color:var(--color-stone); line-height:1.8; }

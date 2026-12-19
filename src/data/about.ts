@@ -8,9 +8,7 @@ export const aboutParagraphs = [
 
 "Web development is one of the areas I genuinely enjoy exploring. There's something exciting about taking an empty page and transforming it into an experience through code, typography, animation, and interaction. I like experimenting with new approaches while keeping things clean, intuitive, and purposeful.",
 
-"Photography is another creative outlet that means a lot to me. I enjoy capturing moments, experimenting with perspectives, and noticing details that might otherwise go unnoticed. It has shaped the way I look at composition, colour, and visual storytelling, which naturally influences my interest in design.",
 
-"Outside the world of code, motorcycling is something I really enjoy. It's a completely different experience from sitting behind a screen, and that's exactly what makes it special. Exploring roads, discovering places, and enjoying the journey are all part of what makes riding interesting to me.",
 
 "Tennis is another part of my life outside technology. I enjoy the combination of focus, movement, and strategy that comes with the game. It's something that keeps me engaged beyond academics and reminds me that there's always something new to improve, both on and off the court.",
 
@@ -22,5 +20,5 @@ export const aboutParagraphs = [
 
 "I'm particularly interested in creating applications that combine practical functionality with thoughtful user experiences. From exploring different technologies to working on collaborative projects, I enjoy the process of learning how things work and figuring out how to make them better. There's always another idea to explore and another skill worth learning.",
 
-"If there's one thing that connects everything I do, it's curiosity. Software engineering, photography, design, motorcycling, and all the little experiments in between are different ways of exploring what interests me. This portfolio is a collection of those interests, the things I've worked on, and the ideas I'm still developing. And like any good project, it's always a work in progress."
+"If there's one thing that connects everything I do, it's curiosity. Software engineering, design, tennis, and all the little experiments in between are different ways of exploring what interests me. This portfolio is a collection of those interests, the things I've worked on, and the ideas I'm still developing. And like any good project, it's always a work in progress."
 ];

@@ -5,7 +5,7 @@ import { caseStudies } from "@/data/case-studies";
 import { WorkIndex, type WorkRow } from "./work-index";
 
 const evidence = { proposal: "From the team proposal", readme: "From the README", spec: "From the specification" } as const;
-const shortRole: Record<string, string> = { "paddock-labs": "AI & ML lead", "cse-analyzer": "Sole developer" };
+const shortRole: Record<string, string> = { "paddock-labs": "AI & ML lead", "cse-analyzer": "Sole developer", "fuel-fleet": "Sole developer", "follow-checker": "Sole developer" };
 
 export function WorkContent() {
   const rows: WorkRow[] = projects.map(project => {

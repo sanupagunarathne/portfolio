@@ -1,6 +1,7 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { sfx } from "@/lib/sfx";
+import { PlayToggle } from "./controls";
 import { useRef, useState } from "react";
 import { pointer, useStage } from "./stage";
 
@@ -114,12 +115,12 @@ export function FourierLab() {
     <canvas ref={canvas} className="lab-canvas lab-draw" aria-label="Fourier drawing canvas. Draw a shape with a pointer, or use the preset buttons."
       onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); drawing.current = [pointer(event, event.currentTarget)]; setHint("Keep drawing, then release."); stage.redraw(); }}
       onPointerMove={event => { if (!drawing.current) return; drawing.current.push(pointer(event, event.currentTarget)); if (!stage.playing) stage.redraw(); }}
-      onPointerUp={() => { const path = drawing.current; drawing.current = null; if (path && path.length > 8) { load(path, stage.size.current.width, stage.size.current.height); setHint(`Rebuilt from ${SAMPLES} rotating circles. Lower the slider to see fewer.`); } stage.redraw(); }} />
+      onPointerUp={() => { const path = drawing.current; drawing.current = null; if (path && path.length > 8) { load(path, stage.size.current.width, stage.size.current.height); sfx("chime"); setHint(`Rebuilt from ${SAMPLES} rotating circles. Lower the slider to see fewer.`); } stage.redraw(); }} />
     <div className="lab-controls">
       <p className="lab-hint" aria-live="polite">{hint}</p>
       <div className="lab-buttons">
         {["heart", "star", "flower"].map(name => <button key={name} type="button" onClick={() => { load(preset(name), stage.size.current.width, stage.size.current.height); setHint(`Preset: ${name}.`); stage.redraw(); }}>{name[0].toUpperCase() + name.slice(1)}</button>)}
-        <button type="button" onClick={() => stage.setPlaying(!stage.playing)} aria-pressed={!stage.playing}>{stage.playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}{stage.playing ? "Pause" : "Play"}</button>
+        <PlayToggle stage={stage} />
       </div>
       <label className="lab-range">Circles: <output>{Math.min(count, total)}</output>
         <input type="range" min={1} max={Math.max(total, 1)} value={Math.min(count, Math.max(total, 1))} onChange={event => { setCount(Number(event.target.value)); trail.current = []; stage.redraw(); }} />

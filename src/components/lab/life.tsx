@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -64,6 +65,7 @@ export function LifeLab() {
       const cx = x + ox, cy = y + oy;
       if (cx >= 0 && cy >= 0 && cx < w.cols && cy < w.rows && Math.random() < .7) { w.alive[cy * w.cols + cx] = 1; w.age[cy * w.cols + cx] = 0; }
     }
+    sfx("pop", { pan: (p.x / stage.size.current.width * 2 - 1) * .6, pitch: .6 + (1 - p.y / height) * .9, volume: .6 });
     stage.redraw();
   };
   const reset = (fill: (w: World) => void) => { const w = world.current; if (!w) return; w.alive.fill(0); w.age.fill(0); w.generation = 0; fill(w); setStats({ generation: 0, population: w.alive.reduce((a, b) => a + b, 0) }); stage.redraw(); };
@@ -76,7 +78,7 @@ export function LifeLab() {
     <div className="lab-controls">
       <p className="lab-hint">Draw cells and watch them live or die. Four rules, endless behaviour.</p>
       <div className="lab-buttons">
-        <button type="button" onClick={() => reset(soup)}>Random soup</button>
+        <button type="button" onClick={() => { sfx("shuffle"); reset(soup); }}>Random soup</button>
         <button type="button" onClick={() => reset(w => { const x0 = 3, y0 = 3; for (const [x, y] of GUN) if (x0 + x < w.cols && y0 + y < w.rows) w.alive[(y0 + y) * w.cols + x0 + x] = 1; })}>Glider gun</button>
         <button type="button" onClick={() => reset(() => {})}>Clear</button>
         <PlayToggle stage={stage} />
