@@ -1,30 +1,15 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { mountStarfield } from "@/lib/home-starfield";
 
+// The starfield is decorative: reduced motion keeps it still, it stops in background tabs,
+// and there is no separate pause control.
 export function HomeSky() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const field = useRef<ReturnType<typeof mountStarfield>>(null);
-  const [paused, setPaused] = useState(false);
-
   useEffect(() => {
-    field.current = mountStarfield(canvas.current!);
-    return () => field.current?.dispose();
+    const field = mountStarfield(canvas.current!);
+    return () => field?.dispose();
   }, []);
-
-  const label = paused ? "Resume starfield" : "Pause starfield";
-  return (
-    <>
-      <canvas className="home-sky" aria-hidden="true" ref={canvas} />
-      <button type="button" className="sky-toggle" aria-label={label} title={label}
-        onClick={() => {
-          field.current?.setPaused(!paused);
-          setPaused(!paused);
-        }}>
-        {paused ? <Play size={16} /> : <Pause size={16} />}
-      </button>
-    </>
-  );
+  return <canvas className="home-sky" aria-hidden="true" ref={canvas} />;
 }

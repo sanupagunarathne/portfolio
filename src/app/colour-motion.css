@@ -123,3 +123,36 @@
   .portrait-composition.tilt { transform: none; transition: none; }
   .work-row::after, .work-row::before, .button.primary::after { transition: none; }
 }
+
+/* Playground: the experiment list lives inside the same card as the running experiment. */
+.lab-card { display: grid; grid-template-columns: minmax(13rem, 15.5rem) minmax(0, 1fr); border: 1px solid hsl(var(--hue, 340) 60% 50% / .5); border-radius: 24px; overflow: hidden; background: var(--glass-surface, var(--color-ivory)); box-shadow: 0 30px 80px -50px hsl(var(--hue, 340) 85% 50%); transition: box-shadow .5s, border-color .5s; }
+.lab-card .lab-stage { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; min-width: 0; }
+.lab-rail { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--color-taupe); background: color-mix(in srgb, hsl(var(--hue, 340) 70% 50%) 5%, transparent); }
+.lab-rail-title { margin: 0; padding: 1.15rem 1.1rem .7rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-stone); }
+.lab-rail-title span { color: var(--color-ink); }
+.lab-card .lab-picker { display: flex; flex-direction: column; gap: 2px; padding: 0 .5rem .8rem; overflow-y: auto; max-height: calc(clamp(340px, 62vh, 620px) + 10rem); scrollbar-width: thin; }
+.lab-card .lab-picker button { --tone: hsl(var(--hue, 340) 85% 58%); display: grid; grid-template-columns: 1.8rem 1fr; grid-template-areas: "i t" "i g"; align-items: center; gap: .05rem .2rem; min-height: 0; padding: .55rem .7rem .55rem .6rem; border: 0; border-radius: 12px; background: transparent; color: var(--color-ink); box-shadow: none; transform: none; overflow: visible; text-align: left; transition: background .25s, color .25s; }
+.lab-card .lab-picker button::before { content: none; }
+.lab-card .lab-picker button::after { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: var(--tone); transform: scaleY(0); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.lab-card .lab-picker .lab-index { grid-area: i; font-size: .7rem; opacity: .6; }
+.lab-card .lab-picker strong { grid-area: t; font-size: .95rem; letter-spacing: -.01em; }
+.lab-card .lab-picker .lab-tag { grid-area: g; font-size: .7rem; }
+:root[data-theme="dark"] .lab-card .lab-picker .lab-tag { color: hsl(var(--hue, 340) 90% 80%); }
+.lab-card .lab-picker button:hover { background: color-mix(in srgb, var(--tone) 10%, transparent); transform: none; }
+.lab-card .lab-picker button[aria-selected="true"] { background: color-mix(in srgb, var(--tone) 18%, transparent); color: var(--color-ink); box-shadow: none; }
+.lab-card .lab-picker button[aria-selected="true"]::after { transform: scaleY(1); }
+.lab-card .lab-picker button[aria-selected="true"] .lab-index { opacity: 1; color: hsl(var(--hue, 340) 75% 30%); }
+.lab-card .lab-picker button[aria-selected="true"] .lab-tag { color: hsl(var(--hue, 340) 75% 28%); }
+:root[data-theme="dark"] .lab-card .lab-picker button[aria-selected="true"] :is(.lab-tag, .lab-index) { color: hsl(var(--hue, 340) 90% 82%); }
+@media (max-width: 860px) {
+  .lab-card { grid-template-columns: minmax(0, 1fr); }
+  .lab-rail { min-width: 0; }
+  .lab-rail { border-right: 0; border-bottom: 1px solid var(--color-taupe); }
+  .lab-rail-title { padding-bottom: .5rem; }
+  .lab-card .lab-picker { flex-direction: row; overflow-x: auto; overflow-y: hidden; max-height: none; padding: 0 .6rem .7rem; scroll-snap-type: x proximity; }
+  .lab-card .lab-picker button { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+  .lab-card .lab-picker button::after { left: 18%; right: 18%; top: auto; bottom: 0; width: auto; height: 3px; transform: scaleX(0); }
+  .lab-card .lab-picker button[aria-selected="true"]::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) { .lab-card, .lab-card .lab-picker button, .lab-card .lab-picker button::after { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .lab-card { background: var(--color-ivory); } }

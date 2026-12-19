@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { pointer, useStage } from "./stage";
 
@@ -89,6 +90,7 @@ export function RacingLab() {
     // Share of the line that leaves the tarmac.
     const off = resampled.filter(p => Math.min(...t.points.map(q => Math.hypot(q.x - p.x, q.y - p.y))) > t.half).length / N;
     line.current = resampled; kart.current = 0;
+    sfx("whoosh", { pitch: 1.3 }); sfx("zap", { pitch: .55, volume: .6 });
     const { time, min } = analyse(resampled, t.scale);
     setResult({ name, time, min, off });
     if (off < .02) setBest(previous => previous === null ? time : Math.min(previous, time));

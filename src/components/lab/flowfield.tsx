@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -67,7 +68,7 @@ export function FlowLab() {
 
   return <div className="lab-experiment">
     <canvas ref={canvas} className="lab-canvas lab-dark" aria-label="Flow field painting. Hold the pointer down to stir a whirlpool."
-      onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); vortex.current = pointer(event, event.currentTarget); }}
+      onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); vortex.current = pointer(event, event.currentTarget); sfx("whoosh", { pan: (vortex.current.x / stage.size.current.width * 2 - 1) * .6, pitch: .5 }); }}
       onPointerMove={event => { if (vortex.current) vortex.current = pointer(event, event.currentTarget); }}
       onPointerUp={() => { vortex.current = null; }} />
     <div className="lab-controls">
@@ -76,7 +77,7 @@ export function FlowLab() {
         <div className="lab-segment" role="group" aria-label="Palette">
           {(Object.keys(PALETTES) as Name[]).map(name => <button key={name} type="button" aria-pressed={palette === name} onClick={() => { setPalette(name); paletteRef.current = name; }}>{name}</button>)}
         </div>
-        <button type="button" onClick={() => { noise.current = makeNoise(1 + Math.floor(Math.random() * 1e6)); const { width, height } = stage.size.current; seed(width, height); stage.redraw(); }}>New seed</button>
+        <button type="button" onClick={() => { noise.current = makeNoise(1 + Math.floor(Math.random() * 1e6)); const { width, height } = stage.size.current; seed(width, height); sfx("chime", { pitch: .75 }); stage.redraw(); }}>New seed</button>
         <PlayToggle stage={stage} />
       </div>
     </div>

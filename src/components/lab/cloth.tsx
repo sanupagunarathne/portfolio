@@ -1,6 +1,7 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { sfx } from "@/lib/sfx";
+import { PlayToggle } from "./controls";
 import { useRef, useState } from "react";
 import { pointer, useStage } from "./stage";
 
@@ -47,7 +48,7 @@ export function ClothLab() {
       if (link.cut) continue;
       const a = c.nodes[link.a], b = c.nodes[link.b];
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
-      if (d > link.rest * 4.5) { link.cut = true; continue; } // overstretched threads tear
+      if (d > link.rest * 4.5) { link.cut = true; sfx("tear", { pan: (a.x / width * 2 - 1) * .6 }); continue; } // overstretched threads tear
       const diff = (d - link.rest) / d / 2;
       if (!a.pinned) { a.x += dx * diff; a.y += dy * diff; }
       if (!b.pinned) { b.x -= dx * diff; b.y -= dy * diff; }
@@ -55,15 +56,17 @@ export function ClothLab() {
   };
 
   const cutNear = (from: { x: number; y: number }, to: { x: number; y: number }) => {
-    const c = cloth.current; if (!c) return;
+    const c = cloth.current; if (!c) return false;
+    let cut = false;
     for (const link of c.links) {
       if (link.cut) continue;
       const a = c.nodes[link.a], b = c.nodes[link.b], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
       // distance from link midpoint to the cutting segment
       const sx = to.x - from.x, sy = to.y - from.y, len = sx * sx + sy * sy || 1;
       const t = Math.max(0, Math.min(1, ((mx - from.x) * sx + (my - from.y) * sy) / len));
-      if (Math.hypot(mx - (from.x + sx * t), my - (from.y + sy * t)) < c.spacing * .6) link.cut = true;
+      if (Math.hypot(mx - (from.x + sx * t), my - (from.y + sy * t)) < c.spacing * .6) { link.cut = true; cut = true; }
     }
+    return cut;
   };
 
   const stage = useStage(canvas, ({ ctx, width, height, dt, palette }) => {
@@ -100,7 +103,7 @@ export function ClothLab() {
       onPointerMove={event => {
         const p = pointer(event, event.currentTarget);
         if (grab.current) { grab.current.x = p.x; grab.current.y = p.y; }
-        if (lastCut.current) { cutNear(lastCut.current, p); lastCut.current = p; if (!stage.playing) stage.redraw(); }
+        if (lastCut.current) { if (cutNear(lastCut.current, p)) sfx("tear", { pan: (p.x / stage.size.current.width * 2 - 1) * .6, pitch: 1.3 }); lastCut.current = p; if (!stage.playing) stage.redraw(); }
       }}
       onPointerUp={() => { grab.current = null; lastCut.current = null; }} />
     <div className="lab-controls">
@@ -110,10 +113,10 @@ export function ClothLab() {
           <button type="button" aria-pressed={mode === "pull"} onClick={() => setMode("pull")}>Pull</button>
           <button type="button" aria-pressed={mode === "cut"} onClick={() => setMode("cut")}>Cut</button>
         </div>
-        <button type="button" onClick={() => { wind.current = (Math.random() > .5 ? 1 : -1) * 2600; if (!stage.playing) stage.setPlaying(true); }}>Gust of wind</button>
+        <button type="button" onClick={() => { wind.current = (Math.random() > .5 ? 1 : -1) * 2600; sfx("whoosh", { pan: Math.sign(wind.current) * -.5, pitch: .6 }); if (!stage.playing) stage.setPlaying(true); }}>Gust of wind</button>
         <button type="button" onClick={() => { const c = cloth.current; if (!c) return; const y = Math.floor(ROWS * .5), x0 = Math.floor(COLS * .3); for (let x = x0; x < x0 + Math.floor(COLS * .4); x++) { const link = c.links.find(l => l.b === y * COLS + x && l.a === (y - 1) * COLS + x); if (link) link.cut = true; } stage.redraw(); }}>Slice the middle</button>
         <button type="button" onClick={() => { cloth.current = build(stage.size.current.width, stage.size.current.height); stage.redraw(); }}>Reset</button>
-        <button type="button" onClick={() => stage.setPlaying(!stage.playing)} aria-pressed={!stage.playing}>{stage.playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}{stage.playing ? "Pause" : "Play"}</button>
+        <PlayToggle stage={stage} />
       </div>
     </div>
   </div>;

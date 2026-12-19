@@ -10,13 +10,9 @@ test("English name stays visible and the starfield shakes only during impact", a
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".home-sky")!).translate !== "none", null, {timeout: 20000});
   await expect(sky).toHaveCSS("translate", "none");
   expect(await page.locator(".compact-dock").boundingBox()).toEqual(dock);
-  await page.getByRole("button", {name: "Pause starfield"}).click();
   const pixels = () => sky.evaluate(el => (el as HTMLCanvasElement).toDataURL());
-  const frozen = await pixels();
-  await page.waitForTimeout(250);
-  expect(await pixels() === frozen).toBe(true);
-  await page.getByRole("button", {name: "Resume starfield"}).click();
-  await expect.poll(async () => (await pixels()) !== frozen).toBe(true);
+  const frame = await pixels();
+  await expect.poll(async () => (await pixels()) !== frame).toBe(true);
   await expect(heading).toHaveText("Sanupa Gunarathne");
   await expect(heading).toHaveAttribute("lang", "en");
 });
@@ -27,7 +23,7 @@ test("reduced motion gives a static starfield and English name", async ({page}) 
   await page.goto("/");
   await expect(page.locator(".home-sky")).toHaveAttribute("data-ready", "true");
   await page.clock.fastForward(20000);
-  await expect(page.locator(".sky-toggle")).toBeHidden();
+  await expect(page.locator(".sky-toggle")).toHaveCount(0);
   await expect(page.locator(".home-sky")).toHaveCSS("translate", "none");
   await expect(page.getByRole("heading", {level:1})).toHaveText("Sanupa Gunarathne");
 });

@@ -1,6 +1,7 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { sfx } from "@/lib/sfx";
+import { PlayToggle } from "./controls";
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { pointer, useStage } from "./stage";
 
@@ -73,7 +74,7 @@ export function ReactionLab() {
 
   return <div className="lab-experiment">
     <canvas ref={canvas} className="lab-canvas lab-draw" aria-label="Reaction–diffusion canvas. Paint with a pointer to add chemical, or use the buttons."
-      onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); painting.current = true; paint(event); }}
+      onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); painting.current = true; sfx("drop", { pitch: .6 }); paint(event); }}
       onPointerMove={event => { if (painting.current) paint(event); }}
       onPointerUp={() => { painting.current = false; }} />
     <div className="lab-controls">
@@ -82,9 +83,9 @@ export function ReactionLab() {
         <div className="lab-segment" role="group" aria-label="Pattern recipe">
           {(Object.keys(presets) as Preset[]).map(name => <button key={name} type="button" aria-pressed={preset === name} onClick={() => { setPreset(name); }}>{name}</button>)}
         </div>
-        <button type="button" onClick={() => { reset(); simulate(stage.playing ? 0 : 400); stage.redraw(); }}>Reseed</button>
+        <button type="button" onClick={() => { sfx("swell", { pitch: .8 }); reset(); simulate(stage.playing ? 0 : 400); stage.redraw(); }}>Reseed</button>
         <button type="button" onClick={() => { reset(false); stage.redraw(); }}>Clear</button>
-        <button type="button" onClick={() => stage.setPlaying(!stage.playing)} aria-pressed={!stage.playing}>{stage.playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}{stage.playing ? "Pause" : "Play"}</button>
+        <PlayToggle stage={stage} />
       </div>
       <p className="lab-readout">feed {presets[preset][0]} · kill {presets[preset][1]}</p>
     </div>

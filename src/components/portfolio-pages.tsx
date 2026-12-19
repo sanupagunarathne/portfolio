@@ -31,7 +31,7 @@ export function JourneyContent() { return (
 
 export function PlaygroundContent() { return (
   <section id="playground" className="redesign-page page-width" tabIndex={-1} aria-labelledby="playground-title">
-    <header className="redesign-intro"><p className="eyebrow">PLAYGROUND / THE LAB</p><h2 id="playground-title">Four working<br />simulations.</h2><p>Real algorithms you can touch: signal processing, vehicle dynamics, physics and emergent patterns, each written from scratch on a canvas. Only the chosen experiment runs, and it pauses when it is off screen.</p></header>
+    <header className="redesign-intro"><p className="eyebrow">PLAYGROUND / THE LAB</p><h2 id="playground-title">Thirteen working<br />simulations.</h2><p>Real algorithms you can touch: signal processing, vehicle dynamics, physics, swarms, fractals, search and sorting, each written from scratch on a canvas. Only the chosen experiment runs, and it pauses when it is off screen.</p></header>
     <PlaygroundLab />
   </section>
 ); }

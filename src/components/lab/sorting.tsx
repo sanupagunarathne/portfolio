@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { useStage } from "./stage";
@@ -57,9 +58,12 @@ export function SortingLab() {
       for (let t = 0; t < ticks; t++) for (const r of list) {
         if (r.done) continue;
         const next = r.gen.next();
-        if (next.done) { r.done = true; r.place = ++finished.current; r.hot = []; continue; }
+        if (next.done) { r.done = true; r.place = ++finished.current; r.hot = []; sfx(finished.current === list.length ? "success" : "chime", { pitch: 1.5 - finished.current * .15 }); continue; }
         if (next.value.cmp) { r.compares++; r.hot = next.value.cmp; } else if (next.value.write !== undefined) { r.writes++; r.hot = [next.value.write]; }
       }
+      // The sound of sorting: the leader's current bar sets the pitch.
+      const leader = list.find(r => !r.done && r.hot.length);
+      if (ticks && leader) sfx("tick", { pitch: 200 + leader.data[leader.hot[0]] / leader.data.length * 1100, volume: .55 });
       if (ticks) setBoard(list.map(({ name, compares, writes, place }) => ({ name, compares, writes, place })));
     }
     const light = isLight(), cols = width < 700 ? 2 : 4, rows = Math.ceil(list.length / cols), pad = 14;

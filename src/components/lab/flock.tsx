@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useEffect, useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -95,7 +96,7 @@ export function FlockLab() {
   return <div className="lab-experiment">
     <canvas ref={canvas} className="lab-canvas lab-dark" aria-label="Flocking simulation. Move the pointer over the flock to scatter or attract the birds."
       onPointerMove={event => { target.current = pointer(event, event.currentTarget); }}
-      onPointerDown={event => { target.current = pointer(event, event.currentTarget); }}
+      onPointerDown={event => { target.current = pointer(event, event.currentTarget); sfx(mode === "scatter" ? "flutter" : "swell", { pan: (target.current.x / stage.size.current.width * 2 - 1) * .6 }); }}
       onPointerLeave={() => { target.current = null; }} />
     <div className="lab-controls">
       <p className="lab-hint">Move over the flock. Each bird follows three local rules; no bird leads.</p>
@@ -104,7 +105,7 @@ export function FlockLab() {
           <button type="button" aria-pressed={mode === "scatter"} onClick={() => setMode("scatter")}>Scatter</button>
           <button type="button" aria-pressed={mode === "attract"} onClick={() => setMode("attract")}>Attract</button>
         </div>
-        <button type="button" aria-pressed={hawk} onClick={() => { const s = stage.size.current; predator.current = hawk ? null : { x: s.width / 2, y: s.height / 2, vx: 0, vy: 0 }; setHawk(!hawk); stage.redraw(); }}>{hawk ? "Remove the hawk" : "Release a hawk"}</button>
+        <button type="button" aria-pressed={hawk} onClick={() => { const s = stage.size.current; predator.current = hawk ? null : { x: s.width / 2, y: s.height / 2, vx: 0, vy: 0 }; if (!hawk) { sfx("screech"); sfx("flutter"); } setHawk(!hawk); stage.redraw(); }}>{hawk ? "Remove the hawk" : "Release a hawk"}</button>
         <PlayToggle stage={stage} />
       </div>
       <div className="lab-sliders">{slider("align", "Alignment")}{slider("cohere", "Cohesion")}{slider("separate", "Separation")}</div>

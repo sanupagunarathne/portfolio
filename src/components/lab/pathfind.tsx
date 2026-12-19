@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -72,7 +73,15 @@ export function PathfindLab() {
   const stage = useStage(canvas, ({ ctx, width, height, dt }) => {
     if (!maze.current) fresh(width, height);
     const m = maze.current!, s = search.current, view = shown.current;
-    if (dt > 0) { if (view.carve < m.carve.length) view.carve += dt * 900; else if (s && view.order < s.order.length) view.order += dt * 260; }
+    if (dt > 0) {
+      if (view.carve < m.carve.length) { view.carve += dt * 900; sfx("tick", { pitch: 220 + 260 * view.carve / m.carve.length, volume: .35 }); }
+      else if (s && view.order < s.order.length) {
+        view.order += dt * 260;
+        // Explored cells rise in pitch as the search spreads; the path rings when it is found.
+        sfx("tick", { pitch: 360 + 900 * Math.min(1, view.order / s.order.length), volume: .5 });
+        if (view.order >= s.order.length && s.path.length) sfx("success");
+      }
+    }
     else { view.carve = m.carve.length; if (s) view.order = s.order.length; }
     const light = isLight(), ox = (width - m.cols * m.size) / 2, oy = (height - m.rows * m.size) / 2;
     ctx.fillStyle = light ? "#2c2c29" : "#05060a"; ctx.fillRect(0, 0, width, height);
@@ -109,7 +118,7 @@ export function PathfindLab() {
         <button type="button" onClick={() => run(true)}>Solve with A*</button>
         <button type="button" onClick={() => run(false)}>Solve with Dijkstra</button>
         <button type="button" onClick={() => { const m = maze.current; if (!m) return; for (let i = 0; i < m.open.length; i++) { const x = i % m.cols, y = Math.floor(i / m.cols); if (!m.open[i] && x > 0 && y > 0 && x < m.cols - 1 && y < m.rows - 1 && Math.random() < .12) { m.open[i] = 1; m.carve.push(i); } } search.current = null; setResult(null); stage.redraw(); }}>Knock down walls</button>
-        <button type="button" onClick={() => { const { width, height } = stage.size.current; fresh(width, height); stage.redraw(); }}>New maze</button>
+        <button type="button" onClick={() => { const { width, height } = stage.size.current; fresh(width, height); sfx("shuffle"); stage.redraw(); }}>New maze</button>
         <PlayToggle stage={stage} />
       </div>
       <dl className="lab-readout">{result ? <><div><dt>{result.algorithm} explored</dt><dd>{result.explored} cells</dd></div><div><dt>Shortest path</dt><dd>{result.length} cells</dd></div></> : <div><dt>Search</dt><dd>Not run yet</dd></div>}</dl>

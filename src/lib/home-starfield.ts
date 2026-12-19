@@ -1,3 +1,4 @@
+import { sfx } from "@/lib/sfx";
 const random = (low: number, high: number) => low + Math.random() * (high - low);
 const duration = 1.45;
 
@@ -92,7 +93,6 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
   let width = 0, height = 0;
   const stars: Star[] = [];
   let elapsed = 0, previous = 0, frame = 0;
-  let paused = false;
   let nextBurst = random(3, 6);
   let burst: Burst | null = null;
 
@@ -104,7 +104,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       burst.star.x = 0;
       burst = null;
     }
-    if (elapsed >= nextBurst && !burst && !paused) {
+    if (elapsed >= nextBurst && !burst) {
       // Sample a visible, already twinkling star clear of the name and dock.
       const candidates = stars.filter(({ x, y, size }) =>
         size > .8 && x > .09 && x < .91 && y > .12 && y < .83 &&
@@ -112,6 +112,8 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       if (candidates.length) {
         const star = candidates[Math.floor(Math.random() * candidates.length)];
         burst = explode(star, elapsed, width);
+        // The boom is panned toward the star that blew up.
+        sfx("explosion", { pan: (star.x * 2 - 1) * .7 });
         nextBurst = elapsed + random(7, 15);
       }
     }
@@ -165,7 +167,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       ctx.restore();
       // One clock drives both impact and camera movement. Keep controls steady.
       const strength = 14 * Math.max(0, 1 - age / .6) ** 2;
-      if (strength && !paused) {
+      if (strength) {
         const x = Math.cos(age * 83) * strength, y = Math.sin(age * 121 + 1) * strength * .8;
         home.style.setProperty("--sky-offset", x.toFixed(2) + "px " + y.toFixed(2) + "px");
       } else {
@@ -194,7 +196,7 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
       burst = null;
       nextBurst = elapsed + random(3, 6);
       ctx.clearRect(0, 0, width, height);
-    } else if (!paused && !document.hidden) {
+    } else if (!document.hidden) {
       frame = requestAnimationFrame(tick);
     }
   }
@@ -217,7 +219,6 @@ export function mountStarfield(canvas: HTMLCanvasElement) {
   reduced.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   return {
-    setPaused(value: boolean) { paused = value; sync(); },
     dispose() {
       cancelAnimationFrame(frame);
       observer.disconnect();

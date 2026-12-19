@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -43,7 +44,9 @@ export function GravityLab() {
       for (const a of list) for (const b of list) {
         if (a === b || !a.m || !b.m || Math.hypot(a.x - b.x, a.y - b.y) > radius(a) + radius(b)) continue;
         const [big, small] = a.m >= b.m ? [a, b] : [b, a], m = big.m + small.m;
-        big.vx = (big.vx * big.m + small.vx * small.m) / m; big.vy = (big.vy * big.m + small.vy * small.m) / m; big.m = m; small.m = 0;
+        big.vx = (big.vx * big.m + small.vx * small.m) / m; big.vy = (big.vy * big.m + small.vy * small.m) / m; const hit = small.m; big.m = m; small.m = 0;
+        // A heavier collision lands lower and louder.
+        sfx("thud", { pan: (big.x / width * 2 - 1) * .6, volume: Math.min(1, .35 + hit / 40), pitch: Math.max(.5, 1.4 - m / 400) });
       }
       list = list.filter(b => b.m > 0 && Math.abs(b.x - width / 2) < width * 2 && Math.abs(b.y - height / 2) < height * 2);
       for (const b of list) { b.trail.push({ x: b.x, y: b.y }); if (b.trail.length > 90) b.trail.shift(); }
@@ -74,14 +77,15 @@ export function GravityLab() {
       onPointerMove={event => { if (!aim.current) return; const p = pointer(event, event.currentTarget); aim.current.tx = p.x; aim.current.ty = p.y; if (!stage.playing) stage.redraw(); }}
       onPointerUp={() => {
         const a = aim.current; aim.current = null; if (!a) return;
+        sfx("zap", { pan: (a.x / stage.size.current.width * 2 - 1) * .6, pitch: .7 + Math.min(1, Math.hypot(a.x - a.tx, a.y - a.ty) / 200) });
         bodies.current.push({ x: a.x, y: a.y, vx: (a.x - a.tx) * 1.6, vy: (a.y - a.ty) * 1.6, m: 2 + Math.random() * 4, hue: Math.random() * 360, trail: [] });
         if (!stage.playing) stage.setPlaying(true);
       }} />
     <div className="lab-controls">
       <p className="lab-hint">Press, pull back like a slingshot and let go to launch a planet. Close passes fling it away.</p>
       <div className="lab-buttons">
-        <button type="button" onClick={() => { const { width, height } = stage.size.current; bodies.current = system(width, height); stage.redraw(); }}>New solar system</button>
-        <button type="button" onClick={() => { const { height } = stage.size.current; bodies.current.push({ x: -20, y: height * (.2 + Math.random() * .3), vx: 150, vy: 25, m: 350, hue: 320, trail: [] }); if (!stage.playing) stage.setPlaying(true); }}>Send a rogue star</button>
+        <button type="button" onClick={() => { const { width, height } = stage.size.current; bodies.current = system(width, height); sfx("swell"); stage.redraw(); }}>New solar system</button>
+        <button type="button" onClick={() => { const { height } = stage.size.current; sfx("whoosh", { pan: -.6, pitch: .7 }); bodies.current.push({ x: -20, y: height * (.2 + Math.random() * .3), vx: 150, vy: 25, m: 350, hue: 320, trail: [] }); if (!stage.playing) stage.setPlaying(true); }}>Send a rogue star</button>
         <PlayToggle stage={stage} />
       </div>
       <dl className="lab-readout"><div><dt>Bodies</dt><dd>{count}</dd></div></dl>

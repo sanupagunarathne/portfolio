@@ -1,5 +1,6 @@
 "use client";
 
+import { sfx } from "@/lib/sfx";
 import { useRef, useState } from "react";
 import { isLight, PlayToggle } from "./controls";
 import { pointer, useStage } from "./stage";
@@ -81,11 +82,11 @@ export function PendulumLab() {
     <canvas ref={canvas} className="lab-canvas lab-dark" aria-label="Three double pendulums starting almost identically. Drag to choose their starting angle."
       onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); dragging.current = true; aim(event); }}
       onPointerMove={event => { if (dragging.current) aim(event); }}
-      onPointerUp={() => { dragging.current = false; }} />
+      onPointerUp={() => { if (dragging.current) sfx("whoosh", { pitch: .8 }); dragging.current = false; }} />
     <div className="lab-controls">
       <p className="lab-hint">Drag to lift the arms, then let go. The three start 0.001 rad apart.</p>
       <div className="lab-buttons">
-        <button type="button" onClick={() => release(1.6 + Math.random() * 1.4, 2 + Math.random() * 1.5)}>Release three twins</button>
+        <button type="button" onClick={() => { sfx("whoosh", { pitch: .8 }); release(1.6 + Math.random() * 1.4, 2 + Math.random() * 1.5); }}>Release three twins</button>
         <button type="button" onClick={() => release(.35, .35)}>Gentle swing</button>
         <PlayToggle stage={stage} />
       </div>
